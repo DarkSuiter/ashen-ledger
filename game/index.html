@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Ledger — a roguelike deckbuilder</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0B1119;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 18px 70px rgba(0,0,0,0.65);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<script src="data/cards.js"></script>
+<script src="data/enemies.js"></script>
+<script src="data/relics.js"></script>
+<script src="data/events.js"></script>
+<script src="run/run-state.js"></script>
+<script src="run/map-gen.js"></script>
+<script src="combat/statuses.js"></script>
+<script src="combat/kindle.js"></script>
+<script src="combat/intents.js"></script>
+<script src="combat/combat.js"></script>
+<script src="render/fx.js"></script>
+<script src="render/hud.js"></script>
+<script src="render/cards.js"></script>
+<script src="render/combat.js"></script>
+<script src="render/map.js"></script>
+<script src="screens/reward.js"></script>
+<script src="screens/end.js"></script>
+<script src="audio.js"></script>
+<script src="input.js"></script>
+<script src="shots.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
