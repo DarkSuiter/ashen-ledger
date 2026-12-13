@@ -19,7 +19,7 @@ AL.makeEnemy = function (defId, act) {
   var hp = Math.round(def.hp * hpScale * 0.86);
   return {
     defId: defId, name: def.name, shape: def.shape, hue: def.hue, scale: def.scale,
-    hp: hp, maxHp: hp, block: 0, str: 0, vuln: 0, weak: 0, ember: 0,
+    hp: hp, maxHp: hp, block: 0, str: 0, vuln: 0, weak: 0, sear: 0,
     patternId: defId, intentIndex: AL.rand(2), phase2: false,
     x: 0, y: 0, shake: 0, flash: 0, dead: false
   };
@@ -39,19 +39,19 @@ AL.startCombat = function (run, nodeType) {
     nodeType: nodeType,
     turn: 0,
     energy: 3, maxEnergy: 3,
-    kindle: AL.hasRelic(run, 'kindle_stone') ? 2 : 0,
+    heat: AL.hasRelic(run, 'pilot_light') ? 2 : 0,
     hand: [], drawPile: AL.shuffle(run.deck.slice()), discardPile: [], exhaustPile: [],
     enemies: AL.encounterFor(run, nodeType).map(function (id) { return AL.makeEnemy(id, run.act); }),
-    player: { hp: run.hp, block: 0, str: 0, vuln: 0, weak: 0, ember: 0 },
+    player: { hp: run.hp, block: 0, str: 0, vuln: 0, weak: 0, sear: 0 },
     powers: {},
     firstCardFree: false,
     log: [],
     over: false, won: false
   };
-  if (AL.hasRelic(run, 'rust_charm')) combat.player.str += 1;
-  if (AL.hasRelic(run, 'flood_pearl')) combat.player.block += 6;
-  if (AL.hasRelic(run, 'signal_lamp')) combat.enemies.forEach(function (e) { e.vuln += 1; });
-  if (AL.hasRelic(run, 'kings_stamp') && nodeType === 'boss') combat.enemies.forEach(function (e) { e.weak += 2; });
+  if (AL.hasRelic(run, 'sharp_knife')) combat.player.str += 1;
+  if (AL.hasRelic(run, 'serving_tray')) combat.player.block += 6;
+  if (AL.hasRelic(run, 'heat_lamp')) combat.enemies.forEach(function (e) { e.vuln += 1; });
+  if (AL.hasRelic(run, 'critics_star') && nodeType === 'boss') combat.enemies.forEach(function (e) { e.weak += 2; });
   if (run.pendingWeak) { combat.player.weak += run.pendingWeak; run.pendingWeak = 0; }
   run.stats.combats++;
   AL.startTurn(run, combat);
@@ -60,15 +60,15 @@ AL.startCombat = function (run, nodeType) {
 AL.startTurn = function (run, combat) {
   combat.turn++;
   run.stats.turns++;
-  var keepBlock = AL.hasRelic(run, 'tar_boots') && combat.turn % 3 === 0;
+  var keepBlock = AL.hasRelic(run, 'nonstick_pan') && combat.turn % 3 === 0;
   if (!keepBlock && combat.turn > 1) combat.player.block = 0;
-  combat.energy = combat.maxEnergy + (combat.powers.ledgerEnergy || 0);
-  if (combat.turn === 1 && AL.hasRelic(run, 'ember_lantern')) combat.energy += 1;
-  combat.kindle = combat.powers.crown || (combat.turn === 1 ? combat.kindle : 0);
-  combat.firstCardFree = AL.hasRelic(run, 'brass_key');
-  var draw = 5 + (combat.powers.ledger || 0);
-  if (combat.turn === 1 && AL.hasRelic(run, 'ledger_clasp')) draw += 1;
-  if (AL.hasRelic(run, 'moth_wing') && combat.kindle >= 4) draw += 1;
+  combat.energy = combat.maxEnergy + (combat.powers.menuEnergy || 0);
+  if (combat.turn === 1 && AL.hasRelic(run, 'early_burner')) combat.energy += 1;
+  combat.heat = combat.powers.crown || (combat.turn === 1 ? combat.heat : 0);
+  combat.firstCardFree = AL.hasRelic(run, 'prep_list');
+  var draw = 5 + (combat.powers.menu || 0);
+  if (combat.turn === 1 && AL.hasRelic(run, 'recipe_cards')) draw += 1;
+  if (AL.hasRelic(run, 'extra_burner') && combat.heat >= 4) draw += 1;
   drawHand(run, combat, draw);
   combat.enemies.forEach(function (e) { if (e.hp > 0) e.block = 0; });
   if (combat.powers.oath) combat.player.block += combat.powers.oath;
@@ -93,7 +93,7 @@ AL.playCard = function (run, combat, index, target) {
   combat.hand.splice(index, 1);
   run.stats.cardsPlayed++;
   var events = [{ kind: 'cardPlayed', entry: entry, stats: stats }];
-  var scaled = AL.kindleScaled(stats, combat);
+  var scaled = AL.heatScaled(stats, combat);
   var targets = [];
   if (stats.aoe) targets = combat.enemies.filter(function (e) { return e.hp > 0; });
   else if (target && target.hp > 0) targets = [target];
@@ -120,7 +120,7 @@ AL.playCard = function (run, combat, index, target) {
   targets.forEach(function (e) {
     if (stats.vuln) e.vuln += stats.vuln;
     if (stats.weak) e.weak += stats.weak;
-    if (stats.ember) e.ember += stats.ember;
+    if (stats.sear) e.sear += stats.sear;
     if (stats.stripBlock) e.block = Math.max(0, e.block - stats.stripBlock);
   });
   if (stats.healPerHit) AL.heal(run, stats.healPerHit * targets.length);
@@ -140,20 +140,20 @@ AL.playCard = function (run, combat, index, target) {
   }
   if (stats.power) {
     if (stats.power === 'strength') combat.player.str += stats.powerAmt;
-    else if (stats.power === 'ledger') {
-      combat.powers.ledger = (combat.powers.ledger || 0) + stats.powerAmt;
-      if (stats.powerEnergy) combat.powers.ledgerEnergy = (combat.powers.ledgerEnergy || 0) + stats.powerEnergy;
+    else if (stats.power === 'menu') {
+      combat.powers.menu = (combat.powers.menu || 0) + stats.powerAmt;
+      if (stats.powerEnergy) combat.powers.menuEnergy = (combat.powers.menuEnergy || 0) + stats.powerEnergy;
     } else combat.powers[stats.power] = (combat.powers[stats.power] || 0) + stats.powerAmt;
     events.push({ kind: 'power', name: stats.displayName });
   }
-  if (stats.draw) drawHand(run, combat, stats.draw + (stats.kindleDrawAt && combat.kindle >= stats.kindleDrawAt ? 1 : 0));
+  if (stats.draw) drawHand(run, combat, stats.draw + (stats.heatDrawAt && combat.heat >= stats.heatDrawAt ? 1 : 0));
   if (stats.discardRandom && combat.hand.length) {
     var di = AL.rand(combat.hand.length);
     combat.discardPile.push(combat.hand.splice(di, 1)[0]);
   }
   if (stats.exhaust || stats.type === 'Power') combat.exhaustPile.push(entry);
   else combat.discardPile.push(entry);
-  events = events.concat(AL.stokeKindle(run, combat));
+  events = events.concat(AL.raiseHeat(run, combat));
   combat.player.hp = run.hp;
   AL.afterAction(run, combat, events);
   return events;
@@ -175,7 +175,7 @@ AL.usePotion = function (run, combat, index, target) {
   }
   if (potion.block) combat.player.block += potion.block;
   if (potion.energy) combat.energy += potion.energy;
-  if (potion.kindle) combat.kindle = Math.min(AL.KINDLE_MAX, Math.max(combat.kindle, potion.kindle));
+  if (potion.heat) combat.heat = Math.min(AL.HEAT_MAX, Math.max(combat.heat, potion.heat));
   if (potion.heal) AL.heal(run, potion.heal);
   if (potion.weak) combat.enemies.forEach(function (x) { if (x.hp > 0) x.weak += potion.weak; });
   AL.afterAction(run, combat, events);

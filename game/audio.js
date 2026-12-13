@@ -1,4 +1,4 @@
-// audio.js — WebAudio synth: card swipe, hit thud, coin, stoke crackle. No audio files.
+// audio.js — WebAudio synth: card swipe, hit thud, coin, simmer crackle. No audio files.
 function synthAudio() {
   var ctx = null;
   function ensure() {
@@ -45,7 +45,7 @@ function synthAudio() {
     hit: function () { tone(110, 0.18, 'triangle', 0.22, 48); noise(0.1, 0.12, 500); },
     block: function () { tone(320, 0.12, 'square', 0.06, 210); },
     coin: function () { tone(1180, 0.09, 'sine', 0.1); setTimeout(function () { tone(1560, 0.14, 'sine', 0.1); }, 70); },
-    stoke: function () { noise(0.3, 0.09, 700); tone(196, 0.25, 'sawtooth', 0.04, 392); },
+    simmer: function () { noise(0.3, 0.09, 700); tone(196, 0.25, 'sawtooth', 0.04, 392); },
     hurt: function () { tone(180, 0.22, 'sawtooth', 0.14, 80); },
     heal: function () { tone(523, 0.2, 'sine', 0.09); setTimeout(function () { tone(784, 0.28, 'sine', 0.09); }, 110); },
     victory: function () {

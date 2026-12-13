@@ -1,4 +1,4 @@
-// statuses.js — Block, Vulnerable, Weak, Strength and Ember arithmetic for both sides.
+// statuses.js — Block, Vulnerable, Weak, Strength and Sear arithmetic for both sides.
 function statusDamage(base, attacker, defender) {
   var dmg = base + (attacker.str || 0);
   if (attacker.weak > 0) dmg = Math.floor(dmg * 0.75);
@@ -18,13 +18,13 @@ AL.applyStatus = function (target, kind, amount) {
   if (!amount) return;
   target[kind] = (target[kind] || 0) + amount;
 };
-// End-of-turn decay: Vulnerable and Weak tick down, Ember burns then fades.
+// End-of-turn decay: Vulnerable and Weak tick down, Sear burns then fades.
 AL.tickStatuses = function (unit) {
   var events = [];
-  if (unit.ember > 0) {
-    var burn = AL.dealDamage(unit, unit.ember);
-    events.push({ kind: 'ember', amount: unit.ember, lost: burn.lost });
-    unit.ember = Math.max(0, unit.ember - 1);
+  if (unit.sear > 0) {
+    var burn = AL.dealDamage(unit, unit.sear);
+    events.push({ kind: 'sear', amount: unit.sear, lost: burn.lost });
+    unit.sear = Math.max(0, unit.sear - 1);
   }
   if (unit.vuln > 0) unit.vuln--;
   if (unit.weak > 0) unit.weak--;
@@ -32,10 +32,10 @@ AL.tickStatuses = function (unit) {
 };
 AL.statusChips = function (unit) {
   var chips = [];
-  if (unit.block > 0) chips.push({ icon: 'shield', text: String(unit.block), color: '#7FB3D5' });
-  if (unit.str) chips.push({ icon: 'sword', text: (unit.str > 0 ? '+' : '') + unit.str + ' STR', color: '#FFB347' });
-  if (unit.vuln > 0) chips.push({ icon: 'crack', text: unit.vuln + ' VULN', color: '#E4572E' });
-  if (unit.weak > 0) chips.push({ icon: 'wind', text: unit.weak + ' WEAK', color: '#9AB8C8' });
-  if (unit.ember > 0) chips.push({ icon: 'flame', text: unit.ember + ' EMBER', color: '#FF7A33' });
+  if (unit.block > 0) chips.push({ icon: 'shield', text: String(unit.block), color: '#9AD1F5' });
+  if (unit.str) chips.push({ icon: 'sword', text: (unit.str > 0 ? '+' : '') + unit.str + ' STR', color: '#FFD98A' });
+  if (unit.vuln > 0) chips.push({ icon: 'crack', text: unit.vuln + ' VULN', color: '#FF9A7A' });
+  if (unit.weak > 0) chips.push({ icon: 'wind', text: unit.weak + ' WEAK', color: '#BFE3D8' });
+  if (unit.sear > 0) chips.push({ icon: 'flame', text: unit.sear + ' SEAR', color: '#FFB347' });
   return chips;
 };

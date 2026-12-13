@@ -1,4 +1,4 @@
-// main.js — boot, screen flow (title → map → combat → reward → boss → end) and combat screen.
+// main.js — boot, screen flow (title → menu → combat → reward → boss → end) and combat screen.
 function bootGame() {
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
@@ -67,51 +67,51 @@ AL.render = function (ctx) {
   if (game.message && AL.fx.time < game.messageUntil && game.screen === 'combat') {
     ctx.font = '900 24px Arial, sans-serif';
     var w = ctx.measureText(game.message).width + 44;
-    ctx.fillStyle = 'rgba(10,15,21,0.9)';
-    AL.roundRect(ctx, 640 - w / 2, 84, w, 44, 12); ctx.fill();
-    ctx.strokeStyle = '#FFB347'; ctx.lineWidth = 2;
-    AL.roundRect(ctx, 640 - w / 2, 84, w, 44, 12); ctx.stroke();
+    ctx.fillStyle = 'rgba(43,33,24,0.94)';
+    AL.roundRect(ctx, 640 - w / 2, 128, w, 44, 12); ctx.fill();
+    ctx.strokeStyle = '#E9A13B'; ctx.lineWidth = 2;
+    AL.roundRect(ctx, 640 - w / 2, 128, w, 44, 12); ctx.stroke();
     ctx.fillStyle = '#FFD98A';
     ctx.textAlign = 'center';
-    ctx.fillText(game.message, 640, 114);
+    ctx.fillText(game.message, 640, 158);
   }
   AL.drawTooltip(ctx);
   ctx.restore();
 };
 AL.drawTitle = function (ctx, game) {
   AL.drawBackground(ctx, 1);
-  ctx.fillStyle = 'rgba(10,15,21,0.45)';
+  ctx.fillStyle = 'rgba(255,243,220,0.35)';
   ctx.fillRect(0, 0, 1280, 720);
-  AL.drawIcon(ctx, 'flame', 640, 138, 110, '#FF7A33');
-  AL.drawIcon(ctx, 'flame', 640, 150, 70, '#FFB347');
-  ctx.fillStyle = '#F5EFE0';
+  AL.drawIcon(ctx, 'flame', 640, 138, 110, '#D94F30');
+  AL.drawIcon(ctx, 'flame', 640, 150, 70, '#E9A13B');
+  ctx.fillStyle = '#A8321F';
   ctx.font = '900 96px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('ASHEN LEDGER', 640, 292);
-  ctx.fillStyle = '#FFB347';
+  ctx.fillText('SIMMER & SERVE', 640, 292);
+  ctx.fillStyle = '#14665E';
   ctx.font = '900 30px Arial, sans-serif';
-  ctx.fillText('EVERY CARD YOU PLAY STOKES THE NEXT', 640, 340);
-  ctx.fillStyle = 'rgba(245,239,224,0.88)';
+  ctx.fillText('EVERY CARD HEATS THE POT — DON\'T BOIL OVER', 640, 340);
+  ctx.fillStyle = 'rgba(43,33,24,0.9)';
   ctx.font = '700 21px Arial, sans-serif';
-  AL.wrapText(ctx, 'A roguelike deckbuilder on a drowned toll road. Build your deck, read enemy intents, ' +
-    'stack Kindle to scale your cards — but at Kindle ×5, Overheat burns. Three acts. One final toll.',
+  AL.wrapText(ctx, 'A roguelike deckbuilder in a night-market kitchen. Build your deck, read critic intents, ' +
+    'stack Heat to scale your cards — but at Heat ×5, the pot boils over. Three courses. One final critic.',
     640, 386, 860, 29, 3);
-  AL.drawButton(ctx, 490, 478, 300, 66, 'BEGIN THE RUN', { action: 'begin', primary: true, fontSize: 27 });
-  ctx.fillStyle = 'rgba(245,239,224,0.7)';
+  AL.drawButton(ctx, 490, 478, 300, 66, 'START SERVICE', { action: 'begin', primary: true, fontSize: 27 });
+  ctx.fillStyle = 'rgba(43,33,24,0.75)';
   ctx.font = '700 17px Arial, sans-serif';
-  ctx.fillText('Mouse or keys 1-9 to play cards · E to end turn · seed ' + game.run.seed + ' (add ?seed=N for a new road)', 640, 584);
+  ctx.fillText('Mouse or keys 1-9 to play cards · E to end turn · seed ' + game.run.seed + ' (add ?seed=N for a new menu)', 640, 584);
   // Content inventory chips
   var c = AL.contentCounts();
-  var chips = [c.cards + ' cards', c.relics + ' relics', c.enemies + ' enemies', c.elites + ' elites',
-    c.bosses + ' bosses', c.acts + ' acts', c.nodes + ' nodes', c.potions + ' potions', c.events + ' events'];
+  var chips = [c.cards + ' cards', c.relics + ' tools', c.enemies + ' foes', c.elites + ' elites',
+    c.bosses + ' bosses', c.acts + ' courses', c.nodes + ' rooms', c.potions + ' tonics', c.events + ' events'];
   ctx.font = '900 18px Arial, sans-serif';
   var totalW = chips.reduce(function (sum, t) { return sum + ctx.measureText(t).width + 44; }, 0);
   var cx = 640 - totalW / 2;
   chips.forEach(function (t) {
     var w = ctx.measureText(t).width + 28;
-    ctx.fillStyle = 'rgba(13,20,28,0.9)';
+    ctx.fillStyle = 'rgba(43,33,24,0.92)';
     AL.roundRect(ctx, cx, 612, w, 36, 18); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,179,71,0.55)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(233,161,59,0.8)'; ctx.lineWidth = 1.5;
     AL.roundRect(ctx, cx, 612, w, 36, 18); ctx.stroke();
     ctx.fillStyle = '#FFD98A';
     ctx.fillText(t, cx + w / 2, 636);
@@ -122,30 +122,30 @@ AL.drawTitle = function (ctx, game) {
 AL.drawMapScreen = function (ctx, game) {
   var run = game.run;
   AL.drawBackground(ctx, run.act);
-  ctx.fillStyle = 'rgba(10,15,21,0.5)';
+  ctx.fillStyle = 'rgba(255,243,220,0.45)';
   ctx.fillRect(0, 56, 1280, 664);
   AL.drawHud(ctx, run, {});
   if (game.showAllActs) {
-    ctx.fillStyle = '#FFD98A';
-    ctx.font = '900 34px Arial, sans-serif';
+    ctx.fillStyle = '#A8321F';
+    ctx.font = '900 36px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('THE DROWNED ROAD — ALL THREE ACTS', 640, 104);
+    ctx.fillText('THE MENU — STARTER · MAIN · DESSERT', 640, 108);
     run.maps.forEach(function (map, i) {
       AL.drawMapPanel(ctx, run, map, { x: 70 + i * 410, y: 232, w: 330, h: 308 }, map.act === run.act);
     });
-    AL.drawMapLegend(ctx, 36, 648);
-    AL.drawButton(ctx, 1006, 622, 240, 50, 'CURRENT ACT ONLY', { action: 'toggleActs', fontSize: 19 });
+    AL.drawMapLegend(ctx, 30, 656);
+    AL.drawButton(ctx, 1006, 618, 240, 50, 'CURRENT COURSE', { action: 'toggleActs', fontSize: 19 });
   } else {
-    ctx.fillStyle = '#FFD98A';
-    ctx.font = '900 36px Arial, sans-serif';
+    ctx.fillStyle = '#A8321F';
+    ctx.font = '900 38px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CHOOSE YOUR ROAD', 640, 104);
-    ctx.fillStyle = 'rgba(245,239,224,0.85)';
-    ctx.font = '700 19px Arial, sans-serif';
-    ctx.fillText('Glowing nodes are open. Every road ends at the boss.', 640, 132);
+    ctx.fillText('CHOOSE YOUR NEXT ROOM', 640, 108);
+    ctx.fillStyle = 'rgba(43,33,24,0.85)';
+    ctx.font = '700 20px Arial, sans-serif';
+    ctx.fillText('Glowing rooms are open. Every course ends at its boss critic.', 640, 136);
     AL.drawMapPanel(ctx, run, run.maps[run.act - 1], { x: 390, y: 238, w: 500, h: 340 }, true);
-    AL.drawButton(ctx, 1006, 622, 240, 50, 'VIEW ALL 3 ACTS', { action: 'toggleActs', fontSize: 19 });
-    AL.drawMapLegend(ctx, 90, 648);
+    AL.drawButton(ctx, 1006, 618, 240, 50, 'VIEW ALL 3 COURSES', { action: 'toggleActs', fontSize: 18 });
+    AL.drawMapLegend(ctx, 60, 656);
   }
   AL.drawContentStrip(ctx);
 };
@@ -166,14 +166,14 @@ AL.drawCombatScreen = function (ctx, game) {
       ctx.globalAlpha = 0.35;
       AL.drawEnemySilhouette(ctx, enemy, enemy.x, enemy.y);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#FF8A5C';
+      ctx.fillStyle = '#B02A1E';
       ctx.font = '900 26px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('FELLED', enemy.x, enemy.y - 90);
       return;
     }
     if (i === game.targetIndex) {
-      ctx.strokeStyle = 'rgba(255,179,71,0.9)';
+      ctx.strokeStyle = 'rgba(217,79,48,0.95)';
       ctx.lineWidth = 3.5;
       ctx.setLineDash([10, 8]);
       ctx.beginPath();
@@ -182,20 +182,21 @@ AL.drawCombatScreen = function (ctx, game) {
       ctx.setLineDash([]);
     }
     AL.drawEnemySilhouette(ctx, enemy, enemy.x, enemy.y);
-    AL.drawIntentBadge(ctx, enemy, combat, enemy.x, enemy.y - 196 * enemy.scale - 34);
+    AL.drawIntentBadge(ctx, enemy, combat, enemy.scale >= 1.4 ? enemy.x - 275 : enemy.x,
+      Math.max(172, enemy.y - 196 * enemy.scale - 42));
     AL.drawEnemyPlate(ctx, enemy, enemy.x, enemy.y);
     if (i === game.targetIndex) {
-      ctx.fillStyle = 'rgba(10,15,21,0.9)';
-      AL.roundRect(ctx, enemy.x - 38, enemy.y - 50, 76, 22, 11);
+      ctx.fillStyle = 'rgba(43,33,24,0.92)';
+      AL.roundRect(ctx, enemy.x - 38, enemy.y - 88, 76, 22, 11);
       ctx.fill();
       ctx.fillStyle = '#FFD98A';
       ctx.font = '900 14px Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('TARGET', enemy.x, enemy.y - 35);
+      ctx.fillText('TARGET', enemy.x, enemy.y - 73);
     }
     AL.ui.buttons.push({ x: enemy.x - 90, y: enemy.y - 210 * enemy.scale, w: 180, h: 230 * enemy.scale, action: 'enemy', index: i });
   });
-  AL.drawKindleMeter(ctx, combat);
+  AL.drawHeatMeter(ctx, combat);
   AL.drawEnergy(ctx, combat);
   AL.drawPiles(ctx, combat);
   AL.drawHand(ctx, run, combat);
@@ -203,10 +204,10 @@ AL.drawCombatScreen = function (ctx, game) {
   AL.drawButton(ctx, 1104, 306, 164, 56, 'END TURN ▸', {
     action: 'endTurn', primary: !anyPlayable || combat.energy === 0, fontSize: 23
   });
-  ctx.fillStyle = 'rgba(245,239,224,0.8)';
-  ctx.font = '900 17px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(43,33,24,0.85)';
+  ctx.font = '900 18px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('TURN ' + combat.turn, 1186, 386);
+  ctx.fillText('TURN ' + combat.turn, 1186, 678);
   AL.drawContentStrip(ctx);
 };
 // ---- flow ----
@@ -227,8 +228,8 @@ AL.travelTo = function (node) {
     game.combat = AL.startCombat(run, node.type);
     game.targetIndex = 0;
     game.screen = 'combat';
-    AL.say(node.type === 'boss' ? AL.bosses[run.act - 1].name + ' blocks the road!'
-      : node.type === 'elite' ? 'Elite! A relic waits behind it.' : 'The road demands a toll.');
+    AL.say(node.type === 'boss' ? AL.bosses[run.act - 1].name + ' takes a seat!'
+      : node.type === 'elite' ? 'Elite! A tool waits behind it.' : 'Order up — defend the kitchen!');
   } else if (node.type === 'rest') {
     game.screen = 'rest';
   } else if (node.type === 'shop') {
@@ -241,7 +242,7 @@ AL.travelTo = function (node) {
   }
 };
 AL.makeShop = function (run) {
-  var discount = AL.hasRelic(run, 'toll_receipt') ? 0.75 : 1;
+  var discount = AL.hasRelic(run, 'supplier_card') ? 0.75 : 1;
   function price(base) { return Math.round(base * discount); }
   var relicPool = AL.relics.filter(function (r) { return run.relics.indexOf(r.id) < 0; });
   return {
@@ -269,7 +270,7 @@ AL.afterNode = function () {
     run.act++;
     run.nodeId = null;
     AL.heal(run, Math.round(run.maxHp * 0.25));
-    AL.say('Act ' + run.act + ' — the road sinks deeper.');
+    AL.say('Course ' + run.act + ' — service gets harder.');
   }
   game.screen = 'map';
 };
@@ -283,13 +284,13 @@ AL.onCombatWon = function () {
   if (reward.relic === 'random') {
     var relic = AL.randomRelic(run);
     reward.relicName = relic ? relic.name : null;
-    if (AL.hasRelic(run, 'drowned_coin') && nodeType === 'elite') AL.gainGold(run, 25);
+    if (AL.hasRelic(run, 'tip_envelope') && nodeType === 'elite') AL.gainGold(run, 25);
   }
   if (reward.potion === 'random') {
     var potion = AL.randomPotion(run);
     reward.potionName = potion ? potion.name : null;
   }
-  if (AL.hasRelic(run, 'ashen_heart')) AL.heal(run, 4);
+  if (AL.hasRelic(run, 'soup_spoon')) AL.heal(run, 4);
   game.reward = reward;
   game.screen = 'reward';
   AL.audio.coin();
@@ -298,35 +299,35 @@ AL.applyFxEvents = function (events) {
   var game = AL.game;
   events.forEach(function (ev) {
     if (ev.kind === 'enemyHit' && ev.enemy) {
-      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 170 * ev.enemy.scale, '−' + ev.amount, '#FFE3B0', 46);
-      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 90 * ev.enemy.scale, '#FFB347', 14, 170);
+      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 170 * ev.enemy.scale, '−' + ev.amount, '#B02A1E', 50);
+      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 90 * ev.enemy.scale, '#E9A13B', 14, 170);
       AL.fx.shake = Math.min(1, AL.fx.shake + 0.35);
       AL.audio.hit();
     } else if (ev.kind === 'playerHit') {
-      AL.spawnNumber(252, 268, '−' + ev.amount, '#FF8A5C', 42);
+      AL.spawnNumber(252, 268, '−' + ev.amount, '#B02A1E', 46);
       AL.audio.hurt();
     } else if (ev.kind === 'playerBlock') {
-      AL.spawnNumber(252, 268, '+' + ev.amount + ' BLOCK', '#7FB3D5', 30);
+      AL.spawnNumber(252, 268, '+' + ev.amount + ' BLOCK', '#14665E', 32);
       AL.audio.block();
     } else if (ev.kind === 'enemyDead') {
-      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 80, '#F5EFE0', 34, 220);
-      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 190, 'FELLED!', '#FFD98A', 38);
-    } else if (ev.kind === 'overheat') {
-      AL.spawnNumber(640, 330, 'OVERHEAT BURNS −' + ev.amount, '#FF5A2E', 44);
-      AL.spawnParticles(640, 430, '#FF5A2E', 30, 240);
+      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 80, '#FFF9EC', 34, 220);
+      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 190, '86\'D!', '#A8321F', 40);
+    } else if (ev.kind === 'boil_over') {
+      AL.spawnNumber(640, 330, 'BOIL OVER −' + ev.amount, '#B02A1E', 48);
+      AL.spawnParticles(640, 430, '#D94F30', 30, 240);
       AL.audio.hurt();
-    } else if (ev.kind === 'eternal') {
-      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 180, '−' + ev.amount, '#FFB347', 42);
+    } else if (ev.kind === 'perfect') {
+      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 180, '−' + ev.amount, '#D94F30', 44);
     } else if (ev.kind === 'phase2') {
       AL.say(ev.enemy.name + ' — PHASE 2!');
-      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 110, '#FF5A2E', 40, 260);
+      AL.spawnParticles(ev.enemy.x, ev.enemy.y - 110, '#D94F30', 40, 260);
       AL.fx.shake = 1;
     } else if (ev.kind === 'power') {
       AL.say(ev.name + ' takes hold.');
-      AL.audio.stoke();
+      AL.audio.simmer();
     } else if (ev.kind === 'intent') {
       // Enemy acting: brief label near the enemy.
-      if (ev.enemy) AL.spawnNumber(ev.enemy.x, ev.enemy.y - 230 * ev.enemy.scale, ev.label, '#F5EFE0', 21);
+      if (ev.enemy) AL.spawnNumber(ev.enemy.x, ev.enemy.y - 230 * ev.enemy.scale, ev.label, '#2B2118', 22);
     }
   });
   if (game.combat && game.combat.over) {
@@ -358,7 +359,7 @@ AL.playHandCard = function (index) {
     AL.spawnCardTween(entry, 640, 560, target.x, target.y - 90 * target.scale);
   }
   var events = AL.playCard(game.run, combat, index, target);
-  if (combat.kindle > 0) AL.audio.stoke();
+  if (combat.heat > 0) AL.audio.simmer();
   AL.applyFxEvents(events);
   // Retarget if the target died.
   if (combat.enemies[game.targetIndex] && combat.enemies[game.targetIndex].hp <= 0) {
@@ -422,7 +423,7 @@ AL.handleAction = function (btn) {
     case 'upgradeCard':
       if (run.deck[btn.index] && !run.deck[btn.index].up) {
         run.deck[btn.index].up = true;
-        AL.audio.stoke();
+        AL.audio.simmer();
       }
       game.screen = 'map';
       break;
@@ -480,69 +481,69 @@ AL.applyEventChoice = function (run, choice) {
     case 'relic_hurt': {
       var r1 = AL.randomRelic(run);
       run.hp -= 8;
-      return r1 ? 'You gain the ' + r1.name + '. The booth takes 8 HP as its toll.' : 'The booth takes 8 HP. Nothing else remains.';
+      return r1 ? 'You gain the ' + r1.name + '. The skewer costs 8 HP.' : 'The skewer costs 8 HP. Nothing else remains.';
     }
-    case 'gold60': AL.gainGold(run, 60); return 'The drawer holds 60 gold, still warm.';
+    case 'gold60': AL.gainGold(run, 60); return 'A shift at the stall pays 60 coins.';
     case 'upgrade_random': {
       var pool = run.deck.filter(function (e) { return !e.up; });
-      if (!pool.length) return 'Every card already burns bright.';
+      if (!pool.length) return 'Every card is already perfected.';
       var entry = AL.pick(pool);
       entry.up = true;
-      return AL.cardById[entry.id].name + ' is upgraded by the flame.';
+      return AL.cardById[entry.id].name + ' is upgraded, her way.';
     }
-    case 'heal12': AL.heal(run, 12); return 'You heal 12 HP by candlelight.';
+    case 'heal12': AL.heal(run, 12); return 'You heal 12 HP, family style.';
     case 'potion': {
       var p = AL.randomPotion(run);
-      return p ? 'You bottle a ' + p.name + '.' : 'Your potion belt is full.';
+      return p ? 'You bottle a ' + p.name + '.' : 'Your tonic belt is full.';
     }
     case 'pay_rare':
-      if (run.gold < 40) return 'You cannot pay. He keeps whispering.';
+      if (run.gold < 40) return 'You cannot pay. He keeps sharpening.';
       run.gold -= 40;
       var rare = AL.pick(AL.cards.filter(function (c) { return c.rarity === 'rare'; }));
       run.deck.push({ id: rare.id, up: false });
-      return 'He fades, smiling. The strongbox holds ' + rare.name + '.';
+      return 'He smiles. The knife roll holds ' + rare.name + '.';
     case 'steal':
       AL.gainGold(run, 45);
       run.pendingWeak = 1;
-      return '45 gold — and his whisper follows you into the next fight (Weak).';
+      return '45 coins — and his glare follows you into the next fight (Weak).';
     case 'dive':
-      if (AL.rng() < 0.5) { AL.gainGold(run, 90); return 'You surface with 90 gold and no breath to spare.'; }
+      if (AL.rng() < 0.5) { AL.gainGold(run, 90); return 'You grab 90 coins and slam the door.'; }
       run.hp -= 10;
-      return 'Something below collects 10 HP instead.';
-    case 'gold30': AL.gainGold(run, 30); return 'The chain brings up 30 gold.';
+      return 'Something in the cold takes 10 HP instead.';
+    case 'gold30': AL.gainGold(run, 30); return 'The labeled tubs sell for 30 coins.';
     case 'maxhp8':
       run.maxHp += 8; AL.heal(run, 8);
-      return 'Sealing the door steadies you: +8 max HP.';
+      return 'A properly sealed door steadies you: +8 max HP.';
     case 'sell_card': {
-      var idx = run.deck.findIndex(function (e) { return AL.cardById[e.id].rarity === 'starter' && e.id !== 'overheat'; });
-      if (idx < 0) return 'She finds no memory worth buying.';
+      var idx = run.deck.findIndex(function (e) { return AL.cardById[e.id].rarity === 'starter' && e.id !== 'boil_over'; });
+      if (idx < 0) return 'She finds no recipe worth buying.';
       var sold = run.deck.splice(idx, 1)[0];
       AL.gainGold(run, 35);
-      return 'She buys your ' + AL.cardById[sold.id].name + ' for 35 gold.';
+      return 'She buys your ' + AL.cardById[sold.id].name + ' recipe for 35 coins.';
     }
     case 'buy_card':
-      if (run.gold < 50) return 'Her stories cost more than you carry.';
+      if (run.gold < 50) return 'Her blends cost more than you carry.';
       run.gold -= 50;
       var unc = AL.pick(AL.cards.filter(function (c) { return c.rarity === 'uncommon'; }));
       run.deck.push({ id: unc.id, up: false });
-      return 'The story becomes ' + unc.name + ' in your deck.';
+      return 'The blend becomes ' + unc.name + ' in your deck.';
     case 'heal5': AL.heal(run, 5); return 'A traded glance heals 5 HP.';
     case 'relic_maxhp': {
       var r2 = AL.randomRelic(run);
       run.maxHp = Math.max(1, run.maxHp - 6);
       run.hp = Math.min(run.hp, run.maxHp);
-      return r2 ? 'You gain the ' + r2.name + '. The climb costs 6 max HP.' : 'The climb costs 6 max HP.';
+      return r2 ? 'You gain the ' + r2.name + '. The raid costs 6 max HP.' : 'The raid costs 6 max HP.';
     }
     case 'upgrade_heal': {
       var pool2 = run.deck.filter(function (e) { return !e.up; });
       AL.heal(run, 6);
-      if (!pool2.length) return 'The pattern heals 6 HP.';
+      if (!pool2.length) return 'Their menu heals 6 HP.';
       var e2 = AL.pick(pool2);
       e2.up = true;
-      return 'The pattern upgrades ' + AL.cardById[e2.id].name + ' and heals 6 HP.';
+      return 'Their menu upgrades ' + AL.cardById[e2.id].name + ' and heals 6 HP.';
     }
-    case 'gold25': AL.gainGold(run, 25); return 'Green. A coin rolls out of the dark: 25 gold.';
-    default: return 'The road says nothing. You walk on.';
+    case 'gold25': AL.gainGold(run, 25); return 'Their queue moves to you: 25 coins.';
+    default: return 'Service goes on. You walk back.';
   }
 };
 window.addEventListener('load', bootGame);

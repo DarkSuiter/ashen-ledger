@@ -2,142 +2,142 @@
 function enemyIntentPatterns() {
   // Intent kinds: attack, multi, defend, buff, debuff, summon, charge.
   return {
-    collector: [
-      { kind: 'attack', dmg: 8, label: 'Collects the toll' },
-      { kind: 'defend', block: 8, label: 'Raises the barrier' },
-      { kind: 'attack', dmg: 11, label: 'Stamps your ledger' },
-      { kind: 'debuff', weak: 1, label: 'Marks you overdue' }
+    inspector: [
+      { kind: 'attack', dmg: 8, label: 'Checks your temps' },
+      { kind: 'defend', block: 8, label: 'Raises clipboard' },
+      { kind: 'attack', dmg: 11, label: 'Fails your station' },
+      { kind: 'debuff', weak: 1, label: 'Writes a violation' }
     ],
-    hound: [
-      { kind: 'multi', dmg: 3, hits: 2, label: 'Tar-slick lunges' },
-      { kind: 'attack', dmg: 7, label: 'Bites through mud' },
-      { kind: 'buff', str: 1, label: 'Shakes off the tar' },
-      { kind: 'multi', dmg: 3, hits: 3, label: 'Frenzy at the gate' }
+    pantry_rat: [
+      { kind: 'multi', dmg: 3, hits: 2, label: 'Pantry lunges' },
+      { kind: 'attack', dmg: 7, label: 'Nibbles the mise' },
+      { kind: 'buff', str: 1, label: 'Grooms its whiskers' },
+      { kind: 'multi', dmg: 3, hits: 3, label: 'Flour-sack frenzy' }
     ],
-    revenant: [
-      { kind: 'attack', dmg: 9, label: 'Rust blade falls' },
-      { kind: 'debuff', vuln: 1, label: 'Cracks your guard' },
-      { kind: 'attack', dmg: 13, label: 'Old grudge, paid' },
-      { kind: 'defend', block: 10, label: 'Folds into rust' }
+    rival_sous: [
+      { kind: 'attack', dmg: 9, label: 'Knife skills duel' },
+      { kind: 'debuff', vuln: 1, label: 'Mocks your plating' },
+      { kind: 'attack', dmg: 13, label: 'Steals your station' },
+      { kind: 'defend', block: 10, label: 'Hides in the walk-in' }
     ],
-    wraith: [
-      { kind: 'debuff', weak: 2, label: 'Flood-chill seeps in' },
-      { kind: 'attack', dmg: 8, label: 'Drowned hands pull' },
-      { kind: 'attack', dmg: 10, label: 'Undertow drag' },
-      { kind: 'defend', block: 7, label: 'Mist thickens' }
+    freezer_ghost: [
+      { kind: 'debuff', weak: 2, label: 'Freezer chill seeps' },
+      { kind: 'attack', dmg: 8, label: 'Cold hands grab' },
+      { kind: 'attack', dmg: 10, label: 'Frostbite drag' },
+      { kind: 'defend', block: 7, label: 'Cold mist thickens' }
     ],
-    golem: [
-      { kind: 'defend', block: 12, label: 'Coins lock together' },
-      { kind: 'attack', dmg: 12, label: 'Change, delivered' },
-      { kind: 'charge', label: 'Coins rattle louder' },
-      { kind: 'attack', dmg: 18, label: 'Full payment due' }
+    fridge_mob: [
+      { kind: 'defend', block: 12, label: 'Door seals shut' },
+      { kind: 'attack', dmg: 12, label: 'Cold slam' },
+      { kind: 'charge', label: 'Compressor rattles' },
+      { kind: 'attack', dmg: 18, label: 'Avalanche of stock' }
     ],
-    ghoul: [
-      { kind: 'attack', dmg: 6, label: 'Signal claws' },
-      { kind: 'buff', str: 2, label: 'Feeds on the light' },
-      { kind: 'multi', dmg: 4, hits: 2, label: 'Static frenzy' },
-      { kind: 'attack', dmg: 9, label: 'Red-light lunge' }
+    critic: [
+      { kind: 'attack', dmg: 6, label: 'Sharp review' },
+      { kind: 'buff', str: 2, label: 'Feeds on praise' },
+      { kind: 'multi', dmg: 4, hits: 2, label: 'Two-star frenzy' },
+      { kind: 'attack', dmg: 9, label: 'Sends it back' }
     ],
-    serpent: [
-      { kind: 'attack', dmg: 8, label: 'Mud coils strike' },
-      { kind: 'debuff', vuln: 2, label: 'Venom in the ledger' },
-      { kind: 'multi', dmg: 5, hits: 2, label: 'Twin fangs' },
-      { kind: 'defend', block: 9, label: 'Sinks below the road' }
+    eel: [
+      { kind: 'attack', dmg: 8, label: 'Slippery strike' },
+      { kind: 'debuff', vuln: 2, label: 'Slime on the board' },
+      { kind: 'multi', dmg: 5, hits: 2, label: 'Twin bites' },
+      { kind: 'defend', block: 9, label: 'Slips into the sink' }
     ],
-    moth: [
-      { kind: 'debuff', weak: 1, label: 'Ash dust blinds' },
-      { kind: 'attack', dmg: 9, label: 'Wings of cinder' },
-      { kind: 'buff', str: 1, label: 'Drinks the emberlight' },
-      { kind: 'attack', dmg: 12, label: 'Dives for the flame' }
+    fruit_fly: [
+      { kind: 'debuff', weak: 1, label: 'Flour dust blinds' },
+      { kind: 'attack', dmg: 9, label: 'Wings over the soup' },
+      { kind: 'buff', str: 1, label: 'Tastes everything' },
+      { kind: 'attack', dmg: 12, label: 'Dives for the garnish' }
     ],
-    crab: [
-      { kind: 'defend', block: 14, label: 'Toll-booth shell' },
-      { kind: 'attack', dmg: 10, label: 'Barrier claw snaps' },
-      { kind: 'attack', dmg: 10, label: 'Sideways toll charge' },
-      { kind: 'debuff', weak: 1, label: 'Mud spray' }
+    lobster: [
+      { kind: 'defend', block: 14, label: 'Shell clamps shut' },
+      { kind: 'attack', dmg: 10, label: 'Claw snaps' },
+      { kind: 'attack', dmg: 10, label: 'Sideways charge' },
+      { kind: 'debuff', weak: 1, label: 'Brine spray' }
     ],
-    captain: [
-      { kind: 'attack', dmg: 14, label: 'Captain demands payment' },
-      { kind: 'defend', block: 14, label: 'Barrier drill' },
-      { kind: 'multi', dmg: 6, hits: 2, label: 'Twin stamp strikes' },
-      { kind: 'buff', str: 2, label: 'Rallies the drowned' },
-      { kind: 'attack', dmg: 17, label: 'Final notice served' }
+    rival_chef: [
+      { kind: 'attack', dmg: 14, label: 'Demands your station' },
+      { kind: 'defend', block: 14, label: 'Brigade drill' },
+      { kind: 'multi', dmg: 6, hits: 2, label: 'Twin knife strikes' },
+      { kind: 'buff', str: 2, label: 'Rallies the brigade' },
+      { kind: 'attack', dmg: 17, label: '86s your dish' }
     ],
-    matriarch: [
-      { kind: 'summon', label: 'Calls her drowned' },
-      { kind: 'attack', dmg: 12, label: 'Floodwater slap' },
-      { kind: 'debuff', vuln: 2, label: 'Names your debt' },
-      { kind: 'multi', dmg: 5, hits: 3, label: 'Many hands pull' },
-      { kind: 'defend', block: 16, label: 'Veil of floodwater' }
+    head_waiter: [
+      { kind: 'summon', label: 'Seats another table' },
+      { kind: 'attack', dmg: 12, label: 'Menu slap' },
+      { kind: 'debuff', vuln: 2, label: 'Names your table' },
+      { kind: 'multi', dmg: 5, hits: 3, label: 'Many hands wave' },
+      { kind: 'defend', block: 16, label: 'Veil of reservations' }
     ],
-    floodgate: [
-      { kind: 'defend', block: 18, label: 'Gate seals shut' },
-      { kind: 'charge', label: 'Water pressure builds' },
-      { kind: 'attack', dmg: 20, label: 'The flood is released' },
-      { kind: 'attack', dmg: 11, label: 'Iron teeth grind' },
-      { kind: 'buff', str: 2, label: 'Rust feeds the machine' }
+    dish_pit: [
+      { kind: 'defend', block: 18, label: 'Sinks overflow' },
+      { kind: 'charge', label: 'Steam pressure builds' },
+      { kind: 'attack', dmg: 20, label: 'The dish pit floods' },
+      { kind: 'attack', dmg: 11, label: 'Plates crash down' },
+      { kind: 'buff', str: 2, label: 'Grease feeds it' }
     ],
-    auditor: [
-      { kind: 'attack', dmg: 12, label: 'Audits your flesh' },
-      { kind: 'debuff', weak: 2, label: 'Finds a discrepancy' },
-      { kind: 'multi', dmg: 5, hits: 2, label: 'Itemised pain' },
-      { kind: 'defend', block: 14, label: 'Files himself away' }
+    head_critic: [
+      { kind: 'attack', dmg: 12, label: 'Tastes, then frowns' },
+      { kind: 'debuff', weak: 2, label: 'Finds a hair' },
+      { kind: 'multi', dmg: 5, hits: 2, label: 'Itemised complaints' },
+      { kind: 'defend', block: 14, label: 'Hides behind the menu' }
     ],
-    auditor2: [
-      { kind: 'attack', dmg: 16, label: 'The books must balance' },
-      { kind: 'multi', dmg: 6, hits: 3, label: 'Every debt at once' },
-      { kind: 'buff', str: 2, label: 'Interest compounds' },
-      { kind: 'attack', dmg: 19, label: 'Closing entry' }
+    head_critic2: [
+      { kind: 'attack', dmg: 16, label: 'The review must sting' },
+      { kind: 'multi', dmg: 6, hits: 3, label: 'Every complaint at once' },
+      { kind: 'buff', str: 2, label: 'Audience grows' },
+      { kind: 'attack', dmg: 19, label: 'Zero stars' }
     ],
-    bailiff: [
-      { kind: 'attack', dmg: 15, label: 'Seizes what is owed' },
-      { kind: 'defend', block: 16, label: 'Chains of office' },
-      { kind: 'debuff', vuln: 2, label: 'Writ of vulnerability' },
+    chief_inspector: [
+      { kind: 'attack', dmg: 15, label: 'Seizes your knives' },
+      { kind: 'defend', block: 16, label: 'Clipboard of doom' },
+      { kind: 'debuff', vuln: 2, label: 'Writ of violations' },
       { kind: 'multi', dmg: 7, hits: 2, label: 'Two knocks, then entry' }
     ],
-    bailiff2: [
-      { kind: 'attack', dmg: 20, label: 'Eviction by fire' },
-      { kind: 'summon', label: 'Summons the collectors' },
+    chief_inspector2: [
+      { kind: 'attack', dmg: 20, label: 'Shuts you down' },
+      { kind: 'summon', label: 'Summons inspectors' },
       { kind: 'multi', dmg: 8, hits: 2, label: 'No appeal remains' },
-      { kind: 'buff', str: 3, label: 'The court is ash' }
+      { kind: 'buff', str: 3, label: 'The kitchen is condemned' }
     ],
-    ledgerking: [
-      { kind: 'attack', dmg: 16, label: 'The King collects' },
+    final_critic: [
+      { kind: 'attack', dmg: 16, label: 'The Final Critic tastes' },
       { kind: 'debuff', weak: 2, label: 'Your name, crossed out' },
-      { kind: 'defend', block: 20, label: 'Throne of receipts' },
-      { kind: 'multi', dmg: 7, hits: 3, label: 'Three tolls, one road' }
+      { kind: 'defend', block: 20, label: 'Throne of reviews' },
+      { kind: 'multi', dmg: 7, hits: 3, label: 'Three courses, one verdict' }
     ],
-    ledgerking2: [
-      { kind: 'attack', dmg: 24, label: 'PHASE 2 — every debt due' },
-      { kind: 'multi', dmg: 9, hits: 3, label: 'The ledger burns open' },
-      { kind: 'buff', str: 3, label: 'Ash crowns him again' },
-      { kind: 'attack', dmg: 28, label: 'Final toll of the drowned road' }
+    final_critic2: [
+      { kind: 'attack', dmg: 24, label: 'PHASE 2 — sends it all back' },
+      { kind: 'multi', dmg: 9, hits: 3, label: 'The review goes live' },
+      { kind: 'buff', str: 3, label: 'The crowd chants' },
+      { kind: 'attack', dmg: 28, label: 'Final verdict: inedible' }
     ]
   };
 }
 window.AL = window.AL || {};
 AL.intentPatterns = enemyIntentPatterns();
-// shape drives the silhouette renderer; act is the earliest act the enemy appears in.
+// shape drives the silhouette renderer; act is the earliest course the foe appears in.
 AL.enemies = [
-  { id: 'collector', name: 'Drowned Collector', hp: 42, shape: 'humanoid', act: 1, hue: '#3E6B7A', scale: 1.0 },
-  { id: 'hound', name: 'Tar Hound', hp: 34, shape: 'hound', act: 1, hue: '#4A3A2E', scale: 0.85 },
-  { id: 'revenant', name: 'Rust Revenant', hp: 48, shape: 'knight', act: 1, hue: '#7A4A30', scale: 1.05 },
-  { id: 'wraith', name: 'Flood Wraith', hp: 38, shape: 'wraith', act: 1, hue: '#5A7A8C', scale: 1.0 },
-  { id: 'golem', name: 'Coin Golem', hp: 62, shape: 'golem', act: 2, hue: '#8C7434', scale: 1.2 },
-  { id: 'ghoul', name: 'Signal Ghoul', hp: 44, shape: 'ghoul', act: 2, hue: '#8A5A74', scale: 0.95 },
-  { id: 'serpent', name: 'Mud Serpent', hp: 52, shape: 'serpent', act: 2, hue: '#4E6248', scale: 1.1 },
-  { id: 'moth', name: 'Cinder Moth', hp: 40, shape: 'moth', act: 3, hue: '#7A5A3A', scale: 0.95 },
-  { id: 'crab', name: 'Toll-Booth Crab', hp: 68, shape: 'crab', act: 3, hue: '#6E4A3E', scale: 1.15 }
+  { id: 'inspector', name: 'Health Inspector', hp: 42, shape: 'humanoid', act: 1, hue: '#1F7A72', scale: 1.0 },
+  { id: 'pantry_rat', name: 'Pantry Rat', hp: 34, shape: 'pantry_rat', act: 1, hue: '#8A6D4B', scale: 0.85 },
+  { id: 'rival_sous', name: 'Rival Sous-Chef', hp: 48, shape: 'knight', act: 1, hue: '#C4502E', scale: 1.05 },
+  { id: 'freezer_ghost', name: 'Freezer Ghost', hp: 38, shape: 'freezer_ghost', act: 1, hue: '#7FB3C8', scale: 1.0 },
+  { id: 'fridge_mob', name: 'Walk-In Fridge', hp: 62, shape: 'fridge_mob', act: 2, hue: '#4E8C8A', scale: 1.2 },
+  { id: 'critic', name: 'Food Critic', hp: 44, shape: 'critic', act: 2, hue: '#7C4DBD', scale: 0.95 },
+  { id: 'eel', name: 'Live Eel', hp: 52, shape: 'eel', act: 2, hue: '#3E7A4E', scale: 1.1 },
+  { id: 'fruit_fly', name: 'Fruit Fly Swarm', hp: 40, shape: 'fruit_fly', act: 3, hue: '#B03A5B', scale: 0.95 },
+  { id: 'lobster', name: 'Live Lobster', hp: 68, shape: 'lobster', act: 3, hue: '#D94F30', scale: 1.15 }
 ];
 AL.elites = [
-  { id: 'captain', name: 'ELITE — Toll Captain', hp: 82, shape: 'knight', act: 1, hue: '#9A3B2E', scale: 1.22 },
-  { id: 'matriarch', name: 'ELITE — Drowned Matriarch', hp: 78, shape: 'wraith', act: 2, hue: '#2E5E6B', scale: 1.22 },
-  { id: 'floodgate', name: 'ELITE — Iron Floodgate', hp: 102, shape: 'golem', act: 3, hue: '#4E5A66', scale: 1.35 }
+  { id: 'rival_chef', name: 'ELITE — Rival Chef', hp: 82, shape: 'knight', act: 1, hue: '#B02A1E', scale: 1.22 },
+  { id: 'head_waiter', name: 'ELITE — Head Waiter', hp: 78, shape: 'freezer_ghost', act: 2, hue: '#14665E', scale: 1.22 },
+  { id: 'dish_pit', name: 'ELITE — The Dish Pit', hp: 102, shape: 'fridge_mob', act: 3, hue: '#5E7A8A', scale: 1.35 }
 ];
 AL.bosses = [
-  { id: 'auditor', name: 'The Sunken Auditor', hp: 105, shape: 'humanoid', act: 1, hue: '#33565E', scale: 1.4, phase2: 'auditor2' },
-  { id: 'bailiff', name: 'The Ashen Bailiff', hp: 140, shape: 'knight', act: 2, hue: '#6E3326', scale: 1.45, phase2: 'bailiff2' },
-  { id: 'ledgerking', name: 'THE LEDGER KING', hp: 180, shape: 'king', act: 3, hue: '#7A5A1E', scale: 1.55, phase2: 'ledgerking2' }
+  { id: 'head_critic', name: 'The Head Critic', hp: 105, shape: 'humanoid', act: 1, hue: '#5B3A8C', scale: 1.4, phase2: 'head_critic2' },
+  { id: 'chief_inspector', name: 'The Chief Inspector', hp: 140, shape: 'knight', act: 2, hue: '#8C2E1E', scale: 1.45, phase2: 'chief_inspector2' },
+  { id: 'final_critic', name: 'THE FINAL CRITIC', hp: 180, shape: 'king', act: 3, hue: '#8C5A00', scale: 1.55, phase2: 'final_critic2' }
 ];
 AL.enemyById = {};
 AL.enemies.concat(AL.elites).concat(AL.bosses).forEach(function (e) { AL.enemyById[e.id] = e; });

@@ -1,4 +1,4 @@
-// run-state.js — seeded RNG and the whole run: HP, deck, gold, relics, potions, statistics.
+// run-state.js — seeded RNG and the whole run: HP, deck, coins, tools, tonics, statistics.
 function seededRng(seed) {
   var s = (seed >>> 0) || 1;
   return function () {
@@ -29,15 +29,15 @@ AL.newRun = function (seed) {
     maxHp: 80,
     gold: 99,
     deck: AL.starterDeck(),
-    relics: ['ember_lantern'],
-    potions: ['ember_flask'],
+    relics: ['early_burner'],
+    potions: ['chili_oil'],
     maps: [],
     nodeId: null,
     visited: {},
     pendingWeak: 0,
     stats: {
       turns: 0, cardsPlayed: 0, damageDealt: 0, damageTaken: 0,
-      kills: 0, elites: 0, bosses: 0, goldEarned: 0, maxKindle: 0, combats: 0
+      kills: 0, elites: 0, bosses: 0, goldEarned: 0, maxHeat: 0, combats: 0
     }
   };
   for (var a = 1; a <= 3; a++) run.maps.push(AL.generateMap(a));
@@ -107,7 +107,7 @@ AL.contentCounts = function () {
 };
 AL.contentStrip = function () {
   var c = AL.contentCounts();
-  return c.cards + ' CARDS · ' + c.relics + ' RELICS · ' + c.enemies + ' ENEMIES · ' +
-    c.elites + ' ELITES · ' + c.bosses + ' BOSSES · ' + c.acts + ' ACTS · ' +
-    c.nodes + ' NODES · ' + c.potions + ' POTIONS';
+  return c.cards + ' CARDS · ' + c.relics + ' TOOLS · ' + c.enemies + ' FOES · ' +
+    c.elites + ' ELITES · ' + c.bosses + ' BOSSES · ' + c.acts + ' COURSES · ' +
+    c.nodes + ' ROOMS · ' + c.potions + ' TONICS';
 };

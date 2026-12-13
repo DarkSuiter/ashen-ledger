@@ -1,6 +1,6 @@
-// cards.js — card faces and the hand fan; Kindle-scaled numbers shown live on the card.
+// cards.js — parchment recipe-card faces and the hand fan; Heat-scaled numbers shown live.
 function cardTypeColor(type) {
-  return { Attack: '#E4572E', Skill: '#2E86AB', Power: '#7C4DBD' }[type] || '#888888';
+  return { Attack: '#D94F30', Skill: '#14665E', Power: '#7C4DBD' }[type] || '#888888';
 }
 window.AL = window.AL || {};
 AL.cardTypeColor = cardTypeColor;
@@ -13,19 +13,19 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.translate(cx, cy);
   if (opts.angle) ctx.rotate(opts.angle);
   if (opts.glow) {
-    ctx.shadowColor = '#FFB347';
+    ctx.shadowColor = '#E9A13B';
     ctx.shadowBlur = 26;
   }
   // Body
   var grad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-  grad.addColorStop(0, '#24344A');
-  grad.addColorStop(1, '#16202B');
+  grad.addColorStop(0, '#FFF9EC');
+  grad.addColorStop(1, '#FFE9C4');
   ctx.fillStyle = grad;
   AL.roundRect(ctx, -w / 2, -h / 2, w, h, 12);
   ctx.fill();
   ctx.shadowBlur = 0;
   ctx.lineWidth = opts.hover ? 5 : 3.5;
-  ctx.strokeStyle = opts.hover ? '#FFD98A' : color;
+  ctx.strokeStyle = opts.hover ? '#E9A13B' : color;
   AL.roundRect(ctx, -w / 2, -h / 2, w, h, 12);
   ctx.stroke();
   // Header band in type color
@@ -41,19 +41,19 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.fill();
   // Cost pip
   var cost = opts.costOverride !== undefined ? opts.costOverride : stats.cost;
-  ctx.fillStyle = '#16202B';
+  ctx.fillStyle = '#2B2118';
   ctx.beginPath(); ctx.arc(-w / 2 + w * 0.145, -h / 2 + h * 0.095, w * 0.125, 0, Math.PI * 2); ctx.fill();
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = '#FFD98A';
+  ctx.strokeStyle = '#FFF9EC';
   ctx.stroke();
   ctx.fillStyle = '#FFD98A';
-  ctx.font = '900 ' + Math.round(w * 0.16) + 'px Arial, sans-serif';
+  ctx.font = '900 ' + Math.round(w * 0.17) + 'px Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(cost), -w / 2 + w * 0.145, -h / 2 + h * 0.10);
   // Name
   ctx.fillStyle = '#FFFFFF';
-  var nameSize = w * 0.115;
+  var nameSize = w * 0.125;
   ctx.font = '900 ' + Math.round(nameSize) + 'px Arial, sans-serif';
   while (ctx.measureText(stats.displayName).width > w * 0.67 && nameSize > 9) {
     nameSize -= 1;
@@ -61,12 +61,12 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   }
   ctx.textAlign = 'left';
   ctx.fillText(stats.displayName, -w / 2 + w * 0.30, -h / 2 + h * 0.10);
-  // Art window: big icon over a drowned-road backdrop
+  // Art window: big icon over a steaming-pot backdrop
   var artY = -h / 2 + h * 0.215;
   var artH = h * 0.225;
   var artGrad = ctx.createLinearGradient(0, artY, 0, artY + artH);
-  var tint = { Attack: ['#4A2C22', '#2E1D18', '#55352A'], Skill: ['#22404F', '#182E3A', '#2A4A5C'],
-    Power: ['#36284F', '#241A38', '#40305C'] }[stats.type];
+  var tint = { Attack: ['#FFD9B0', '#FFC48A', '#FFB37A'], Skill: ['#CDE8DF', '#A8D8CC', '#8CC8B8'],
+    Power: ['#E4D8F5', '#CDB8EE', '#B79CED'] }[stats.type];
   artGrad.addColorStop(0, tint[0]);
   artGrad.addColorStop(0.7, tint[1]);
   artGrad.addColorStop(1, tint[2]);
@@ -76,9 +76,9 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.save();
   AL.roundRect(ctx, -w / 2 + 8, artY, w - 16, artH, 8);
   ctx.clip();
-  ctx.fillStyle = 'rgba(255,179,71,0.85)';
+  ctx.fillStyle = 'rgba(217,79,48,0.85)';
   ctx.beginPath(); ctx.arc(w * 0.22, artY + artH * 0.32, w * 0.09, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(13,20,28,0.85)';
+  ctx.fillStyle = 'rgba(43,33,24,0.75)';
   ctx.beginPath();
   ctx.moveTo(-w / 2, artY + artH);
   ctx.lineTo(-w * 0.18, artY + artH * 0.55);
@@ -86,17 +86,17 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.lineTo(w * 0.28, artY + artH * 0.5);
   ctx.lineTo(w / 2, artY + artH);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,179,71,0.5)';
+  ctx.strokeStyle = 'rgba(168,50,31,0.6)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(-w * 0.3, artY + artH * 0.88); ctx.lineTo(w * 0.3, artY + artH * 0.88);
   ctx.stroke();
   ctx.restore();
-  AL.drawIcon(ctx, stats.icon, 0, artY + artH / 2, Math.min(w * 0.36, artH * 1.02), '#FFE3B0');
+  AL.drawIcon(ctx, stats.icon, 0, artY + artH / 2, Math.min(w * 0.38, artH * 1.05), '#2B2118');
   // Type + rarity line
-  ctx.fillStyle = { Attack: '#FF8A5C', Skill: '#7FB3D5', Power: '#B79CED' }[stats.type] || color;
+  ctx.fillStyle = { Attack: '#B02A1E', Skill: '#14665E', Power: '#5B3A8C' }[stats.type] || color;
   var typeLabel = (stats.type + ' · ' + stats.rarity).toUpperCase();
-  var typeSize = w * 0.10;
+  var typeSize = w * 0.108;
   ctx.font = '900 ' + Math.round(typeSize) + 'px Arial, sans-serif';
   while (ctx.measureText(typeLabel).width > w - 18 && typeSize > 8) {
     typeSize -= 0.5;
@@ -106,29 +106,29 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.fillText(typeLabel, 0, artY + artH + h * 0.065);
   // Effect text, sized by length so long text fits whole above the scaled bar
   var textY = artY + artH + h * 0.135;
-  var textSize = w * (stats.displayText.length <= 34 ? 0.112 :
-    stats.displayText.length <= 46 ? 0.104 : 0.097);
-  ctx.fillStyle = '#FFF8E8';
-  ctx.font = '700 ' + Math.round(textSize) + 'px Arial, sans-serif';
+  var textSize = w * (stats.displayText.length <= 30 ? 0.128 :
+    stats.displayText.length <= 42 ? 0.12 : 0.112);
+  ctx.fillStyle = '#2B2118';
+  ctx.font = '800 ' + Math.round(textSize) + 'px Arial, sans-serif';
   AL.wrapText(ctx, stats.displayText, 0, textY, w - 18, textSize * 1.22, 4);
-  if (opts.combat && (stats.kindleDmg || stats.kindleBlock)) {
-    var scaled = AL.kindleScaled(stats, opts.combat);
+  if (opts.combat && (stats.heatDmg || stats.heatBlock)) {
+    var scaled = AL.heatScaled(stats, opts.combat);
     var label = null;
-    if (stats.kindleDmg && scaled.dmg !== stats.dmg) label = 'Deal ' + stats.dmg + ' → ' + scaled.dmg;
-    if (stats.kindleBlock && scaled.block !== (stats.block || 0)) {
+    if (stats.heatDmg && scaled.dmg !== stats.dmg) label = 'Deal ' + stats.dmg + ' → ' + scaled.dmg;
+    if (stats.heatBlock && scaled.block !== (stats.block || 0)) {
       label = 'Block ' + (stats.block || 0) + ' → ' + scaled.block;
     }
     if (label) {
       var barY = h / 2 - h * 0.155, barH = h * 0.125;
-      ctx.fillStyle = '#FF7A33';
+      ctx.fillStyle = '#D94F30';
       AL.roundRect(ctx, -w / 2 + 7, barY, w - 14, barH, 7);
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(42,18,6,0.85)';
+      ctx.strokeStyle = 'rgba(43,33,24,0.85)';
       AL.roundRect(ctx, -w / 2 + 7, barY, w - 14, barH, 7);
       ctx.stroke();
-      ctx.fillStyle = '#1F0D02';
-      var labelSize = w * 0.132;
+      ctx.fillStyle = '#FFF9EC';
+      var labelSize = w * 0.145;
       ctx.font = '900 ' + Math.round(labelSize) + 'px Arial, sans-serif';
       while (ctx.measureText(label).width > w - 24 && labelSize > 9) {
         labelSize -= 1;
@@ -138,7 +138,7 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
     }
   }
   if (opts.dim) {
-    ctx.fillStyle = 'rgba(10,15,21,0.55)';
+    ctx.fillStyle = 'rgba(43,33,24,0.45)';
     AL.roundRect(ctx, -w / 2, -h / 2, w, h, 12);
     ctx.fill();
   }
@@ -153,7 +153,7 @@ AL.drawHand = function (ctx, run, combat) {
   // Cards never overlap: width shrinks as the hand grows, 8px gap kept,
   // bottom edge rests at y=690, clear of the content strip at 694.
   var gap = 8;
-  var cardW = Math.min(144, Math.floor((820 - (n - 1) * gap) / n));
+  var cardW = Math.min(154, Math.floor((800 - (n - 1) * gap) / n));
   var cardH = Math.round(cardW * 200 / 144);
   var spread = cardW + gap;
   var startX = 640 - (n - 1) * spread / 2;
@@ -191,10 +191,10 @@ AL.drawHand = function (ctx, run, combat) {
   // and clear of the scaled bar's text.
   positions.forEach(function (p, i) {
     var cy = (i === hovered ? p.y - 58 : p.y) + cardH / 2 - 13;
-    ctx.fillStyle = 'rgba(10,15,21,0.9)';
+    ctx.fillStyle = 'rgba(43,33,24,0.92)';
     ctx.beginPath(); ctx.arc(p.x - cardW / 2, cy, 10.5, 0, Math.PI * 2); ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(255,217,138,0.7)';
+    ctx.strokeStyle = 'rgba(255,217,138,0.9)';
     ctx.stroke();
     ctx.fillStyle = '#FFD98A';
     ctx.font = '900 14px Arial, sans-serif';

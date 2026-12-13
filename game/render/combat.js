@@ -1,98 +1,80 @@
-// combat.js (render) — drowned toll-road arena, enemy silhouettes, intents, Kindle meter.
-function drawDrownedRoad(ctx, act) {
-  var sky = ctx.createLinearGradient(0, 0, 0, 720);
-  sky.addColorStop(0, act === 3 ? '#2A1E2E' : '#1B2A3A');
-  sky.addColorStop(0.45, '#16202B');
-  sky.addColorStop(1, '#10161F');
-  ctx.fillStyle = sky;
+// combat.js (render) — bright night-market kitchen arena, foe silhouettes, intents, Heat strip.
+function drawKitchen(ctx, act) {
+  // Cream wall with teal tile band
+  var wall = ctx.createLinearGradient(0, 0, 0, 720);
+  wall.addColorStop(0, act === 3 ? '#FFE8C8' : '#FFF3DC');
+  wall.addColorStop(0.55, '#FFE9C4');
+  wall.addColorStop(1, '#F7D9A8');
+  ctx.fillStyle = wall;
   ctx.fillRect(0, 0, 1280, 720);
-  // Ember sun low over the flood
-  var sun = ctx.createRadialGradient(980, 150, 10, 980, 150, 190);
-  sun.addColorStop(0, 'rgba(255,179,71,0.9)');
-  sun.addColorStop(0.25, 'rgba(255,140,60,0.45)');
-  sun.addColorStop(1, 'rgba(255,140,60,0)');
-  ctx.fillStyle = sun;
-  ctx.fillRect(740, 0, 540, 380);
-  ctx.fillStyle = '#FFC06B';
-  ctx.beginPath(); ctx.arc(980, 150, 44, 0, Math.PI * 2); ctx.fill();
-  // Far drowned towers
-  ctx.fillStyle = 'rgba(38,56,74,0.9)';
-  var towers = [[40, 90, 70, 300], [140, 150, 46, 240], [1080, 110, 60, 280], [1170, 170, 80, 220], [820, 190, 40, 200]];
-  towers.forEach(function (t) {
-    ctx.fillRect(t[0], t[1], t[2], t[3]);
-    ctx.fillStyle = 'rgba(255,179,71,0.5)';
-    for (var wy = t[1] + 18; wy < t[1] + t[3] - 14; wy += 30) {
-      if ((wy * 7 + t[0]) % 3 !== 0) ctx.fillRect(t[0] + 10, wy, 9, 12);
-      if ((wy * 5 + t[0]) % 4 !== 0) ctx.fillRect(t[0] + t[2] - 20, wy + 8, 9, 12);
-    }
-    ctx.fillStyle = 'rgba(38,56,74,0.9)';
-  });
-  // Toll gantry across the road
-  ctx.fillStyle = '#0E1620';
-  ctx.fillRect(120, 120, 16, 300);
-  ctx.fillRect(1144, 120, 16, 300);
-  ctx.fillRect(100, 104, 1080, 26);
-  for (var gx = 180; gx < 1120; gx += 120) {
-    ctx.fillStyle = (gx / 120) % 2 ? '#3F7A4E' : '#8C3A2E';
-    ctx.beginPath(); ctx.arc(gx, 117, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#0E1620';
-    ctx.fillRect(gx - 3, 130, 6, 26);
-  }
-  // Road surface in perspective with lane markings
-  var road = ctx.createLinearGradient(0, 400, 0, 720);
-  road.addColorStop(0, '#22303F');
-  road.addColorStop(1, '#141E29');
-  ctx.fillStyle = road;
-  ctx.beginPath();
-  ctx.moveTo(240, 400); ctx.lineTo(1040, 400); ctx.lineTo(1280, 720); ctx.lineTo(0, 720);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,217,138,0.5)';
-  ctx.lineWidth = 5;
-  ctx.setLineDash([34, 30]);
-  [-260, 0, 260].forEach(function (off) {
+  ctx.fillStyle = 'rgba(20,102,94,0.16)';
+  for (var tx = 0; tx < 1280; tx += 64) ctx.fillRect(tx, 150, 60, 60);
+  ctx.fillStyle = 'rgba(20,102,94,0.10)';
+  for (var tx2 = 32; tx2 < 1280; tx2 += 64) ctx.fillRect(tx2, 214, 60, 60);
+  // Tomato awning stripes across the top
+  for (var ax = 0; ax < 1280; ax += 96) {
+    ctx.fillStyle = (ax / 96) % 2 ? '#FFF9EC' : '#D94F30';
     ctx.beginPath();
-    ctx.moveTo(640 + off * 0.35, 404);
-    ctx.lineTo(640 + off * 1.7, 720);
+    ctx.moveTo(ax, 56); ctx.lineTo(ax + 96, 56); ctx.lineTo(ax + 84, 96);
+    ctx.quadraticCurveTo(ax + 48, 112, ax + 12, 96);
+    ctx.closePath(); ctx.fill();
+  }
+  // Hanging pans and ladles
+  [92, 438, 852, 1196].forEach(function (px, i) {
+    ctx.strokeStyle = '#8A6D4B'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(px, 92); ctx.lineTo(px, 122); ctx.stroke();
+    ctx.fillStyle = i % 2 ? '#14665E' : '#3E3A34';
+    ctx.beginPath(); ctx.arc(px, 148, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,249,236,0.35)';
+    ctx.beginPath(); ctx.arc(px - 8, 138, 10, 0, Math.PI * 2); ctx.fill();
+  });
+  // Shelves with jars
+  [70, 980].forEach(function (sx) {
+    ctx.fillStyle = '#8A5A2E';
+    ctx.fillRect(sx, 292, 230, 12);
+    for (var j = 0; j < 5; j++) {
+      ctx.fillStyle = ['#D94F30', '#E9A13B', '#1F7A72', '#B03A5B', '#7BC47F'][j];
+      AL.roundRect(ctx, sx + 14 + j * 44, 248 - (j % 3) * 8, 32, 44 + (j % 3) * 8, 6); ctx.fill();
+      ctx.fillStyle = '#5E4020';
+      ctx.fillRect(sx + 18 + j * 44, 240 - (j % 3) * 8, 24, 9);
+    }
+  });
+  // Counter in perspective
+  var counter = ctx.createLinearGradient(0, 400, 0, 720);
+  counter.addColorStop(0, '#C98A4B');
+  counter.addColorStop(1, '#9A652E');
+  ctx.fillStyle = counter;
+  ctx.beginPath();
+  ctx.moveTo(180, 402); ctx.lineTo(1100, 402); ctx.lineTo(1280, 720); ctx.lineTo(0, 720);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(94,64,32,0.45)';
+  ctx.lineWidth = 4;
+  [-320, -160, 0, 160, 320].forEach(function (off) {
+    ctx.beginPath();
+    ctx.moveTo(640 + off * 0.55, 406);
+    ctx.lineTo(640 + off * 1.6, 720);
     ctx.stroke();
   });
-  ctx.setLineDash([]);
-  // Floodwater puddles reflecting the ember sun
-  ctx.fillStyle = 'rgba(70,110,140,0.35)';
-  [[300, 470, 190, 26], [900, 500, 240, 30], [560, 440, 150, 20], [180, 560, 200, 30], [1080, 590, 210, 32]]
-    .forEach(function (p) {
-      ctx.beginPath(); ctx.ellipse(p[0], p[1], p[2] / 2, p[3] / 2, 0, 0, Math.PI * 2); ctx.fill();
-    });
-  ctx.fillStyle = 'rgba(255,179,71,0.35)';
-  ctx.beginPath(); ctx.ellipse(960, 505, 90, 9, 0, 0, Math.PI * 2); ctx.fill();
-  // Toll booths midground
-  [210, 1010].forEach(function (bx) {
-    ctx.fillStyle = '#1A2836';
-    ctx.fillRect(bx, 300, 92, 130);
-    ctx.fillStyle = '#24344A';
-    ctx.fillRect(bx - 8, 284, 108, 20);
-    ctx.fillStyle = 'rgba(255,179,71,0.75)';
-    ctx.fillRect(bx + 16, 322, 60, 44);
-    ctx.fillStyle = '#8C3A2E';
-    ctx.fillRect(bx + 92, 356, 74, 9);
-    ctx.fillStyle = '#F5EFE0';
-    ctx.fillRect(bx + 112, 356, 16, 9);
-    ctx.fillRect(bx + 144, 356, 16, 9);
-  });
-  // Rain streaks (deterministic pattern, drifts with fx time)
-  ctx.strokeStyle = 'rgba(180,205,225,0.16)';
-  ctx.lineWidth = 1.6;
+  // Checkered cloth runner
+  ctx.fillStyle = 'rgba(217,79,48,0.20)';
   ctx.beginPath();
-  var drift = (AL.fx.time * 260) % 90;
-  for (var i = 0; i < 70; i++) {
-    var rx = (i * 173) % 1280;
-    var ry = ((i * 97) + drift) % 640;
-    ctx.moveTo(rx, ry);
-    ctx.lineTo(rx - 5, ry + 17);
+  ctx.moveTo(430, 402); ctx.lineTo(850, 402); ctx.lineTo(980, 720); ctx.lineTo(300, 720);
+  ctx.closePath(); ctx.fill();
+  // Steam curls drifting up
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 5; ctx.lineCap = 'round';
+  for (var i = 0; i < 9; i++) {
+    var sx2 = 180 + i * 115;
+    var drift = Math.sin(AL.fx.time * 1.6 + i * 1.9) * 10;
+    ctx.beginPath();
+    ctx.moveTo(sx2, 392);
+    ctx.quadraticCurveTo(sx2 + 16 + drift, 356, sx2 + drift, 322);
+    ctx.quadraticCurveTo(sx2 - 14 + drift, 292, sx2 + 4 + drift, 262);
+    ctx.stroke();
   }
-  ctx.stroke();
 }
 window.AL = window.AL || {};
-AL.drawBackground = drawDrownedRoad;
+AL.drawBackground = drawKitchen;
 // Silhouette per enemy shape — distinct outlines, never discs.
 AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
   var s = enemy.scale;
@@ -102,15 +84,15 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
   ctx.translate(cx + shakeX, groundY + bob);
   ctx.scale(s, s);
   // Shadow + reflection
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(94,64,32,0.35)';
   ctx.beginPath(); ctx.ellipse(0, 6, 72, 13, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = enemy.flash > 0.4 ? '#FFE3B0' : enemy.hue;
-  ctx.strokeStyle = 'rgba(8,12,18,0.9)';
+  ctx.strokeStyle = 'rgba(43,33,24,0.85)';
   ctx.lineWidth = 3;
   var shape = enemy.shape;
   ctx.beginPath();
   if (shape === 'humanoid' || shape === 'king') {
-    // Cloaked figure with ledger / crown
+    // Critic / inspector figure with clipboard, Final Critic in a golden toque
     ctx.moveTo(-34, 0); ctx.lineTo(-26, -96); ctx.quadraticCurveTo(-30, -128, -14, -140);
     ctx.lineTo(14, -140); ctx.quadraticCurveTo(30, -128, 26, -96); ctx.lineTo(36, 0);
     ctx.lineTo(14, -8); ctx.lineTo(2, 0); ctx.lineTo(-12, -8); ctx.closePath();
@@ -127,7 +109,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
       ctx.fillRect(-24, -172, 48, 9);
       ctx.fillRect(-14, -192, 28, 22);
     }
-    // Arms holding a ledger
+    // Arms holding a clipboard
     ctx.strokeStyle = enemy.flash > 0.4 ? '#FFE3B0' : enemy.hue;
     ctx.lineWidth = 13;
     ctx.lineCap = 'round';
@@ -165,7 +147,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.beginPath(); ctx.moveTo(38, -96); ctx.lineTo(74, -146); ctx.stroke();
     ctx.strokeStyle = '#7A4416'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(30, -88); ctx.lineTo(46, -104); ctx.stroke();
-  } else if (shape === 'hound') {
+  } else if (shape === 'pantry_rat') {
     ctx.moveTo(-58, -52); ctx.quadraticCurveTo(-64, -86, -30, -92);
     ctx.lineTo(26, -96); ctx.quadraticCurveTo(58, -92, 62, -66);
     ctx.lineTo(84, -58); ctx.lineTo(86, -44); ctx.lineTo(60, -40);
@@ -183,7 +165,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     [-30, 0, 30].forEach(function (dx) { ctx.fillRect(dx, -40, 6, 22); });
     ctx.fillStyle = '#FFB347';
     ctx.beginPath(); ctx.arc(66, -66, 4.5, 0, Math.PI * 2); ctx.fill();
-  } else if (shape === 'wraith') {
+  } else if (shape === 'freezer_ghost') {
     ctx.moveTo(-38, -6);
     ctx.quadraticCurveTo(-46, -90, -26, -128);
     ctx.quadraticCurveTo(-12, -156, 4, -158);
@@ -201,7 +183,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.lineWidth = 11; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-30, -96); ctx.quadraticCurveTo(-62, -76, -66, -44); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(32, -96); ctx.quadraticCurveTo(62, -80, 68, -50); ctx.stroke();
-  } else if (shape === 'golem') {
+  } else if (shape === 'fridge_mob') {
     // Stacked coin slabs
     var slabs = [[-52, -52, 104, 52], [-44, -102, 88, 50], [-34, -142, 68, 42]];
     slabs.forEach(function (sl, i) {
@@ -213,7 +195,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
       ctx.beginPath();
       ctx.ellipse(0, sl[1] + sl[3] / 2, sl[2] / 2 - 12, sl[3] / 2 - 8, 0, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(8,12,18,0.9)';
+      ctx.strokeStyle = 'rgba(43,33,24,0.85)';
       ctx.lineWidth = 3;
       if (i === 2) {
         ctx.fillStyle = '#FFB347';
@@ -224,7 +206,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.fillStyle = enemy.flash > 0.4 ? '#FFE3B0' : enemy.hue;
     AL.roundRect(ctx, -84, -118, 30, 76, 13); ctx.fill(); ctx.stroke();
     AL.roundRect(ctx, 54, -118, 30, 76, 13); ctx.fill(); ctx.stroke();
-  } else if (shape === 'ghoul') {
+  } else if (shape === 'critic') {
     ctx.moveTo(-24, 0); ctx.quadraticCurveTo(-34, -70, -18, -112);
     ctx.quadraticCurveTo(-8, -138, 10, -136);
     ctx.quadraticCurveTo(30, -130, 28, -100);
@@ -249,7 +231,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     [48, 56, 64].forEach(function (dx) {
       ctx.beginPath(); ctx.moveTo(dx - 6, -32); ctx.lineTo(dx, -12); ctx.stroke();
     });
-  } else if (shape === 'serpent') {
+  } else if (shape === 'eel') {
     ctx.moveTo(-66, 0);
     ctx.quadraticCurveTo(-70, -44, -34, -50);
     ctx.quadraticCurveTo(6, -56, 2, -92);
@@ -269,7 +251,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.moveTo(86, -114); ctx.lineTo(95, -106); ctx.stroke();
     ctx.fillStyle = '#FFB347';
     ctx.beginPath(); ctx.arc(38, -126, 5, 0, Math.PI * 2); ctx.fill();
-  } else if (shape === 'moth') {
+  } else if (shape === 'fruit_fly') {
     // Wings
     ctx.beginPath();
     ctx.moveTo(-8, -96);
@@ -302,7 +284,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.fillStyle = '#FFE3B0';
     ctx.beginPath(); ctx.arc(-6, -132, 3.6, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(6, -132, 3.6, 0, Math.PI * 2); ctx.fill();
-  } else if (shape === 'crab') {
+  } else if (shape === 'lobster') {
     // Booth shell
     ctx.beginPath();
     ctx.moveTo(-72, -18);
@@ -312,7 +294,7 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,179,71,0.8)';
     ctx.fillRect(-30, -92, 60, 34);
-    ctx.strokeStyle = 'rgba(8,12,18,0.9)'; ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(43,33,24,0.85)'; ctx.lineWidth = 3;
     ctx.strokeRect(-30, -92, 60, 34);
     // Barrier arm on shell
     ctx.fillStyle = '#E4572E';
@@ -339,84 +321,102 @@ AL.drawEnemySilhouette = function (ctx, enemy, cx, groundY) {
   }
   ctx.restore();
 };
-// Intent badge above an enemy: big icon + number, pulsing when it will hurt.
+// Intent pill above a foe: big number, named move, and the move after it.
 AL.drawIntentBadge = function (ctx, enemy, combat, cx, topY) {
   var disp = AL.intentDisplay(enemy, combat);
   var danger = disp.kind === 'attack' || disp.kind === 'multi';
-  var pulse = danger ? 1 + Math.sin(AL.fx.time * 5) * 0.05 : 1;
+  var pulse = danger ? 1 + Math.sin(AL.fx.time * 5) * 0.03 : 1;
   ctx.save();
   ctx.translate(cx, topY);
   ctx.scale(pulse, pulse);
-  ctx.fillStyle = danger ? 'rgba(140,40,24,0.95)' : 'rgba(24,38,54,0.95)';
-  AL.roundRect(ctx, -62, -34, 124, 62, 14);
+  ctx.fillStyle = danger ? '#B02A1E' : '#14665E';
+  AL.roundRect(ctx, -100, -46, 200, 84, 16);
   ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = danger ? '#FF8A5C' : '#7FB3D5';
-  AL.roundRect(ctx, -62, -34, 124, 62, 14);
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#FFF9EC';
+  AL.roundRect(ctx, -100, -46, 200, 84, 16);
   ctx.stroke();
-  AL.drawIcon(ctx, disp.icon, -34, -3, 44, danger ? '#FFE3B0' : '#BFE0F2');
+  AL.drawIcon(ctx, disp.icon, -72, -18, 40, '#FFE3B0');
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '900 ' + (disp.number.length > 4 ? 25 : 36) + 'px Arial, sans-serif';
+  ctx.font = '900 ' + (disp.number.length > 4 ? 26 : 38) + 'px Arial, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(disp.number, -8, -2);
+  ctx.fillText(disp.number, -46, -20);
+  ctx.font = '900 18px Arial, sans-serif';
+  ctx.fillStyle = '#FFF3DC';
+  var labelSize = 18;
+  while (ctx.measureText(disp.label).width > 184 && labelSize > 11) {
+    labelSize -= 1;
+    ctx.font = '900 ' + labelSize + 'px Arial, sans-serif';
+  }
+  ctx.textAlign = 'center';
+  ctx.fillText(disp.label, 0, 10);
+  ctx.font = '700 15px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,243,220,0.85)';
+  var nextText = 'next: ' + disp.nextLabel;
+  var nextSize = 15;
+  while (ctx.measureText(nextText).width > 184 && nextSize > 10) {
+    nextSize -= 1;
+    ctx.font = '700 ' + nextSize + 'px Arial, sans-serif';
+  }
+  ctx.fillText(nextText, 0, 30);
   ctx.textBaseline = 'alphabetic';
   ctx.restore();
-  ctx.fillStyle = 'rgba(245,239,224,0.85)';
-  ctx.font = 'italic 700 16px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(disp.label, cx, topY + 48);
 };
-// Enemy name, HP bar and status chips under the sprite.
+// Foe name, HP bar and big status chips under the sprite.
 AL.drawEnemyPlate = function (ctx, enemy, cx, groundY) {
-  var w = 196;
-  var plateY = groundY - 24; // raised so the hand fan never covers name/HP
-  ctx.fillStyle = 'rgba(10,15,21,0.88)';
-  AL.roundRect(ctx, cx - w / 2, plateY, w, 58, 10);
+  var w = 200;
+  var plateY = groundY - 58;
+  ctx.fillStyle = 'rgba(43,33,24,0.92)';
+  AL.roundRect(ctx, cx - w / 2, plateY, w, 94, 10);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(245,239,224,0.3)';
-  ctx.lineWidth = 1.5;
-  AL.roundRect(ctx, cx - w / 2, plateY, w, 58, 10);
+  ctx.strokeStyle = '#FFF9EC';
+  ctx.lineWidth = 2;
+  AL.roundRect(ctx, cx - w / 2, plateY, w, 94, 10);
   ctx.stroke();
-  ctx.fillStyle = '#F5EFE0';
-  ctx.font = '900 17px Arial, sans-serif';
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = '900 19px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(enemy.name, cx, plateY + 22, w - 12);
-  ctx.fillStyle = 'rgba(245,239,224,0.16)';
-  AL.roundRect(ctx, cx - w / 2 + 10, plateY + 30, w - 20, 15, 7);
+  ctx.fillText(enemy.name, cx, plateY + 23, w - 10);
+  ctx.fillStyle = 'rgba(255,249,236,0.22)';
+  AL.roundRect(ctx, cx - w / 2 + 10, plateY + 30, w - 20, 17, 8);
   ctx.fill();
   var frac = Math.max(0, enemy.hp) / enemy.maxHp;
-  ctx.fillStyle = frac > 0.5 ? '#7BC47F' : (frac > 0.25 ? '#FFB347' : '#E4572E');
-  AL.roundRect(ctx, cx - w / 2 + 10, plateY + 30, Math.max(5, (w - 20) * frac), 15, 7);
+  ctx.fillStyle = frac > 0.5 ? '#5FA85C' : (frac > 0.25 ? '#E9A13B' : '#D94F30');
+  AL.roundRect(ctx, cx - w / 2 + 10, plateY + 30, Math.max(6, (w - 20) * frac), 17, 8);
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '900 14px Arial, sans-serif';
-  ctx.fillText(Math.max(0, enemy.hp) + ' / ' + enemy.maxHp, cx, plateY + 42);
+  ctx.font = '900 16px Arial, sans-serif';
+  ctx.fillText(Math.max(0, enemy.hp) + ' / ' + enemy.maxHp, cx, plateY + 44);
   var chips = AL.statusChips(enemy);
-  var totalW = chips.length * 74;
+  var chipW = chips.length ? Math.min(88, Math.floor((w - 12) / chips.length) - 4) : 88;
+  var totalW = chips.length * (chipW + 4);
   chips.forEach(function (chip, i) {
-    var x = cx - totalW / 2 + i * 74;
-    ctx.fillStyle = 'rgba(10,15,21,0.9)';
-    AL.roundRect(ctx, x, plateY + 62, 70, 26, 8);
+    var x = cx - totalW / 2 + i * (chipW + 4);
+    ctx.fillStyle = 'rgba(255,249,236,0.14)';
+    AL.roundRect(ctx, x, plateY + 54, chipW, 34, 9);
     ctx.fill();
-    AL.drawIcon(ctx, chip.icon, x + 15, plateY + 75, 19, chip.color);
+    ctx.strokeStyle = chip.color; ctx.lineWidth = 2;
+    AL.roundRect(ctx, x, plateY + 54, chipW, 34, 9);
+    ctx.stroke();
+    AL.drawIcon(ctx, chip.icon, x + 15, plateY + 71, 22, chip.color);
     ctx.fillStyle = chip.color;
-    ctx.font = '900 14px Arial, sans-serif';
+    ctx.font = '900 ' + (chipW < 70 ? 15 : 18) + 'px Arial, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(chip.text, x + 27, plateY + 80);
+    ctx.fillText(chip.text, x + 29, plateY + 78);
   });
 };
-// The tollkeeper: hooded figure with lantern and ledger, left side.
+// The head chef: toque, whites, tomato scarf, holding the simmering pot.
 AL.drawPlayer = function (ctx, run, combat) {
   var cx = 252, groundY = 420;
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillStyle = 'rgba(94,64,32,0.35)';
   ctx.beginPath(); ctx.ellipse(cx, groundY + 6, 66, 12, 0, 0, Math.PI * 2); ctx.fill();
   ctx.save();
   ctx.translate(cx, groundY);
   ctx.scale(1.18, 1.18);
-  // Cloak
-  ctx.fillStyle = '#31566B';
-  ctx.strokeStyle = 'rgba(8,12,18,0.9)';
+  // Chef whites with teal apron
+  ctx.fillStyle = '#FFF9EC';
+  ctx.strokeStyle = 'rgba(43,33,24,0.85)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(-36, 0); ctx.lineTo(-28, -104);
@@ -425,132 +425,137 @@ AL.drawPlayer = function (ctx, run, combat) {
   ctx.quadraticCurveTo(34, -138, 30, -102);
   ctx.lineTo(40, 0); ctx.lineTo(16, -10); ctx.lineTo(2, 0); ctx.lineTo(-14, -10);
   ctx.closePath(); ctx.fill(); ctx.stroke();
-  // Hood + face shadow + ember eyes
-  ctx.beginPath(); ctx.arc(2, -162, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#0C141E';
-  ctx.beginPath(); ctx.ellipse(6, -160, 14, 16, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#FFB347';
-  ctx.beginPath(); ctx.arc(1, -162, 2.8, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(12, -162, 2.8, 0, Math.PI * 2); ctx.fill();
-  // Scarf in ember amber
-  ctx.fillStyle = '#FFB347';
+  ctx.fillStyle = '#14665E';
+  ctx.beginPath();
+  ctx.moveTo(-24, -92); ctx.lineTo(26, -92); ctx.lineTo(32, -4); ctx.lineTo(-28, -4);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#D94F30';
+  ctx.fillRect(-24, -92, 50, 8);
+  // Head + toque
+  ctx.fillStyle = '#F2C49B';
+  ctx.beginPath(); ctx.arc(2, -162, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFF9EC';
+  ctx.beginPath();
+  ctx.moveTo(-20, -176);
+  ctx.quadraticCurveTo(-30, -206, -10, -210);
+  ctx.quadraticCurveTo(-4, -224, 8, -214);
+  ctx.quadraticCurveTo(28, -212, 24, -176);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillRect(-20, -180, 44, 10);
+  ctx.strokeRect(-20, -180, 44, 10);
+  ctx.fillStyle = '#2B2118';
+  ctx.beginPath(); ctx.arc(-4, -162, 2.8, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(10, -162, 2.8, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#2B2118'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(3, -152, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  // Tomato scarf
+  ctx.fillStyle = '#D94F30';
   ctx.beginPath();
   ctx.moveTo(-16, -140); ctx.lineTo(22, -140); ctx.lineTo(18, -124); ctx.lineTo(-12, -124);
   ctx.closePath(); ctx.fill();
   ctx.beginPath();
   ctx.moveTo(-14, -126); ctx.quadraticCurveTo(-44, -110, -40, -82);
   ctx.quadraticCurveTo(-28, -92, -16, -104); ctx.closePath(); ctx.fill();
-  // Arm + lantern (glow grows with Kindle)
-  ctx.strokeStyle = '#31566B';
+  // Arm holding the pot; steam and glow grow with Heat
+  ctx.strokeStyle = '#FFF9EC';
   ctx.lineWidth = 13; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(26, -122); ctx.lineTo(58, -92); ctx.stroke();
-  var glow = 0.25 + combat.kindle * 0.15;
-  var lg = ctx.createRadialGradient(66, -76, 4, 66, -76, 60 + combat.kindle * 12);
-  lg.addColorStop(0, 'rgba(255,179,71,' + glow + ')');
-  lg.addColorStop(1, 'rgba(255,179,71,0)');
+  ctx.beginPath(); ctx.moveTo(26, -122); ctx.lineTo(56, -94); ctx.stroke();
+  var glow = 0.18 + combat.heat * 0.14;
+  var lg = ctx.createRadialGradient(72, -72, 4, 72, -72, 56 + combat.heat * 13);
+  lg.addColorStop(0, 'rgba(233,161,59,' + glow + ')');
+  lg.addColorStop(1, 'rgba(233,161,59,0)');
   ctx.fillStyle = lg;
-  ctx.fillRect(-10, -160, 170, 170);
-  ctx.fillStyle = '#2A1A08';
-  ctx.fillRect(54, -96, 24, 36);
-  ctx.fillStyle = '#FFC06B';
-  ctx.fillRect(58, -90, 16, 24);
-  AL.drawIcon(ctx, 'flame', 66, -78, 20, '#E4572E');
-  ctx.strokeStyle = '#7A4416'; ctx.lineWidth = 2.5;
-  ctx.strokeRect(54, -96, 24, 36);
-  // Ledger under other arm
-  ctx.strokeStyle = '#31566B'; ctx.lineWidth = 13;
-  ctx.beginPath(); ctx.moveTo(-26, -122); ctx.lineTo(-48, -84); ctx.stroke();
-  ctx.fillStyle = '#E8DCC0';
-  ctx.fillRect(-66, -104, 32, 42);
-  ctx.strokeStyle = '#7A4416'; ctx.lineWidth = 2.5;
-  ctx.strokeRect(-66, -104, 32, 42);
-  AL.drawIcon(ctx, 'flame', -50, -83, 22, '#E4572E');
-  ctx.restore();
-  // Player plate, raised with the enemy plates, clear of the hand
-  var plateY = groundY - 24;
-  ctx.fillStyle = 'rgba(10,15,21,0.88)';
-  AL.roundRect(ctx, cx - 98, plateY, 196, 58, 10);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,179,71,0.5)';
-  ctx.lineWidth = 1.5;
-  AL.roundRect(ctx, cx - 98, plateY, 196, 58, 10);
-  ctx.stroke();
-  ctx.fillStyle = '#F5EFE0';
-  ctx.font = '900 17px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('THE TOLLKEEPER', cx, plateY + 22);
-  ctx.fillStyle = 'rgba(245,239,224,0.16)';
-  AL.roundRect(ctx, cx - 88, plateY + 30, 176, 15, 7); ctx.fill();
-  ctx.fillStyle = run.hp / run.maxHp > 0.35 ? '#7BC47F' : '#E4572E';
-  AL.roundRect(ctx, cx - 88, plateY + 30, Math.max(5, 176 * Math.max(0, run.hp) / run.maxHp), 15, 7); ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '900 14px Arial, sans-serif';
-  ctx.fillText(run.hp + ' / ' + run.maxHp + (combat.player.block ? '   Block ' + combat.player.block : ''), cx, plateY + 42);
-  var chips = AL.statusChips(combat.player).filter(function (c) { return c.icon !== 'shield'; });
-  var totalW = chips.length * 74;
-  chips.forEach(function (chip, i) {
-    var x = cx - totalW / 2 + i * 74;
-    ctx.fillStyle = 'rgba(10,15,21,0.9)';
-    AL.roundRect(ctx, x, plateY + 62, 70, 26, 8); ctx.fill();
-    AL.drawIcon(ctx, chip.icon, x + 15, plateY + 75, 19, chip.color);
-    ctx.fillStyle = chip.color;
-    ctx.font = '900 14px Arial, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(chip.text, x + 27, plateY + 80);
-  });
-};
-// BIG flaming Kindle meter with the hook callout — the cover's argument.
-AL.drawKindleMeter = function (ctx, combat) {
-  var meter = kindleMeter(combat);
-  // Callout banner, top-left under the HUD, clear of intent badges.
-  if (combat.kindle > 0) {
-    ctx.font = '900 27px Arial, sans-serif';
-    var tw = ctx.measureText(meter.callout).width + 64;
-    var bx = 24, by = 68;
-    var grad = ctx.createLinearGradient(bx, 0, bx + tw, 0);
-    grad.addColorStop(0, 'rgba(140,40,24,0.94)');
-    grad.addColorStop(0.5, 'rgba(201,106,27,0.96)');
-    grad.addColorStop(1, 'rgba(140,40,24,0.94)');
-    ctx.fillStyle = grad;
-    AL.roundRect(ctx, bx, by, tw, 48, 12);
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#FFD98A';
-    AL.roundRect(ctx, bx, by, tw, 48, 12);
+  ctx.fillRect(-6, -160, 180, 180);
+  ctx.fillStyle = '#3E3A34';
+  AL.roundRect(ctx, 46, -92, 54, 40, 8); ctx.fill();
+  ctx.fillStyle = combat.heat >= 5 ? '#D94F30' : '#E9A13B';
+  ctx.beginPath(); ctx.ellipse(73, -92, 27, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+  ctx.lineWidth = 4;
+  for (var si = 0; si < 3; si++) {
+    var sx = 58 + si * 15;
+    var sway = Math.sin(AL.fx.time * 3 + si * 2.1) * (3 + combat.heat);
+    ctx.beginPath();
+    ctx.moveTo(sx, -100);
+    ctx.quadraticCurveTo(sx + 8 + sway, -118, sx + sway, -136 - combat.heat * 4);
     ctx.stroke();
-    AL.drawIcon(ctx, 'flame', bx + 28, by + 24, 34, '#FFE3B0');
-    ctx.fillStyle = '#FFF6E0';
-    ctx.textAlign = 'left';
-    ctx.fillText(meter.callout, bx + 52, by + 34);
   }
-  // Five flame pips in a dark pill between the plates, clear of name/HP.
-  var cx = 517, py = 322;
-  ctx.fillStyle = 'rgba(10,15,21,0.88)';
-  AL.roundRect(ctx, cx - 165, py, 330, 72, 36);
+  // Ladle in the other hand
+  ctx.strokeStyle = '#FFF9EC'; ctx.lineWidth = 13;
+  ctx.beginPath(); ctx.moveTo(-26, -122); ctx.lineTo(-50, -88); ctx.stroke();
+  ctx.strokeStyle = '#8A6D4B'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-50, -88); ctx.lineTo(-66, -126); ctx.stroke();
+  ctx.fillStyle = '#C8CDD2';
+  ctx.beginPath(); ctx.ellipse(-68, -132, 11, 8, -0.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // Player plate, clear of the hand
+  var plateY = groundY - 58;
+  ctx.fillStyle = 'rgba(43,33,24,0.92)';
+  AL.roundRect(ctx, cx - 100, plateY, 200, 94, 10);
   ctx.fill();
+  ctx.strokeStyle = '#E9A13B';
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = combat.kindle > 0 ? '#FFB347' : 'rgba(245,239,224,0.3)';
-  AL.roundRect(ctx, cx - 165, py, 330, 72, 36);
+  AL.roundRect(ctx, cx - 100, plateY, 200, 94, 10);
   ctx.stroke();
-  ctx.fillStyle = '#FFD98A';
+  ctx.fillStyle = '#FFF9EC';
   ctx.font = '900 19px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('KINDLE', cx - 122, py + 45);
-  for (var i = 0; i < meter.max; i++) {
-    var x = cx - 48 + i * 46;
-    var lit = i < meter.value;
-    var flicker = lit ? Math.sin(AL.fx.time * 9 + i * 1.7) * 3 : 0;
-    ctx.fillStyle = lit ? 'rgba(255,122,51,0.22)' : 'rgba(245,239,224,0.06)';
-    ctx.beginPath(); ctx.arc(x, py + 36, 24, 0, Math.PI * 2); ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = lit ? '#FFB347' : 'rgba(245,239,224,0.28)';
-    ctx.stroke();
-    AL.drawIcon(ctx, 'flame', x, py + 34 + flicker * 0.3, lit ? 38 + flicker : 28,
-      lit ? (i >= 4 ? '#FF5A2E' : '#FFB347') : 'rgba(245,239,224,0.28)');
+  ctx.fillText('HEAD CHEF (YOU)', cx, plateY + 23);
+  ctx.fillStyle = 'rgba(255,249,236,0.22)';
+  AL.roundRect(ctx, cx - 90, plateY + 30, 180, 17, 8); ctx.fill();
+  ctx.fillStyle = run.hp / run.maxHp > 0.35 ? '#5FA85C' : '#D94F30';
+  AL.roundRect(ctx, cx - 90, plateY + 30, Math.max(6, 180 * Math.max(0, run.hp) / run.maxHp), 17, 8); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 16px Arial, sans-serif';
+  ctx.fillText(run.hp + ' / ' + run.maxHp + (combat.player.block ? '   Block ' + combat.player.block : ''), cx, plateY + 44);
+  var chips = AL.statusChips(combat.player).filter(function (c) { return c.icon !== 'shield'; });
+  var chipW = chips.length ? Math.min(88, Math.floor(188 / chips.length) - 4) : 88;
+  var totalW = chips.length * (chipW + 4);
+  chips.forEach(function (chip, i) {
+    var x = cx - totalW / 2 + i * (chipW + 4);
+    ctx.fillStyle = 'rgba(255,249,236,0.14)';
+    AL.roundRect(ctx, x, plateY + 54, chipW, 34, 9); ctx.fill();
+    ctx.strokeStyle = chip.color; ctx.lineWidth = 2;
+    AL.roundRect(ctx, x, plateY + 54, chipW, 34, 9); ctx.stroke();
+    AL.drawIcon(ctx, chip.icon, x + 15, plateY + 71, 22, chip.color);
+    ctx.fillStyle = chip.color;
+    ctx.font = '900 ' + (chipW < 70 ? 15 : 18) + 'px Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(chip.text, x + 29, plateY + 78);
+  });
+};
+// Planning strip under the top bar: Heat pips + incoming vs block, one readable line.
+AL.drawHeatMeter = function (ctx, combat) {
+  var incoming = AL.incomingDamage(combat);
+  var block = combat.player.block || 0;
+  var take = Math.max(0, incoming - block);
+  var text = 'Incoming ' + incoming + '  ·  your Block ' + block + '  ·  you would take ~' + take;
+  ctx.font = '900 26px Arial, sans-serif';
+  var tw = ctx.measureText(text).width;
+  var pillW = tw + 344;
+  var bx = 640 - pillW / 2, by = 66;
+  ctx.fillStyle = take > 0 ? 'rgba(176,42,30,0.96)' : 'rgba(20,102,94,0.96)';
+  AL.roundRect(ctx, bx, by, pillW, 54, 27);
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#FFF9EC';
+  AL.roundRect(ctx, bx, by, pillW, 54, 27);
+  ctx.stroke();
+  ctx.fillStyle = '#FFE3B0';
+  ctx.textAlign = 'left';
+  ctx.fillText('HEAT ×' + combat.heat, bx + 24, by + 37);
+  for (var i = 0; i < 5; i++) {
+    var x = bx + 158 + i * 30;
+    var lit = i < combat.heat;
+    AL.drawIcon(ctx, 'flame', x, by + 27, lit ? 34 : 26,
+      lit ? (i >= 4 ? '#FFD98A' : '#FFB347') : 'rgba(255,249,236,0.35)');
   }
-  if (meter.value >= 5) {
-    ctx.fillStyle = '#FF5A2E';
-    ctx.font = '900 20px Arial, sans-serif';
-    ctx.fillText('OVERHEAT BURNS!', cx, py + 96);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(text, bx + 316, by + 37);
+  if (combat.heat >= 5) {
+    ctx.fillStyle = '#B02A1E';
+    ctx.font = '900 30px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('BOIL OVER! Heat 5 scalds you for 8', 640, by + 92);
   }
 };

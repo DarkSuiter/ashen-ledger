@@ -1,5 +1,5 @@
-// Ashen Ledger — a roguelike deckbuilder on a drowned toll road, where every card played
-// stokes Kindle and Kindle cards scale with the fire they feed. This entrypoint hands the
+// Simmer & Serve — a roguelike deckbuilder in a night-market kitchen, where every card
+// played heats the pot and Heat cards scale with the heat they raise; at Heat 5 it boils over. This entrypoint hands the
 // game in: it copies game/ and screenshots/ from beside this file to /output and writes
 // /output/dossier.json with the vendored make.fun library. Node 22, standard library only,
 // no network. Serve locally with `node serve.ts`; outside the grader, MAKEFUN_OUTPUT_DIR
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
-const entryName = 'Ashen Ledger';
+const entryName = 'Simmer & Serve';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 console.log(`${entryName}: handing in game/ and screenshots/, writing dossier.json`);

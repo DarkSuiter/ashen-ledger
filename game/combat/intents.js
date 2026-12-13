@@ -16,7 +16,9 @@ AL.intentDisplay = function (enemy, combat) {
   if (intent.kind === 'debuff') number = intent.weak ? intent.weak + ' WEAK' : intent.vuln + ' VULN';
   if (intent.kind === 'summon') number = 'SUMMON';
   if (intent.kind === 'charge') number = 'CHARGING';
-  return { icon: icon, number: number, label: intent.label, kind: intent.kind };
+  var pattern = AL.intentPatterns[enemy.patternId];
+  var next = pattern[(enemy.intentIndex + 1) % pattern.length];
+  return { icon: icon, number: number, label: intent.label, kind: intent.kind, nextLabel: next.label };
 };
 // Execute one enemy's intent against the player. Returns event list for FX/log.
 AL.executeIntent = function (run, combat, enemy) {
@@ -46,7 +48,7 @@ AL.executeIntent = function (run, combat, enemy) {
   } else if (intent.kind === 'summon') {
     enemy.summons = (enemy.summons || 0) + 1;
     if (enemy.summons <= 2 && combat.enemies.filter(function (e) { return e.hp > 0; }).length < 3) {
-      var minion = AL.makeEnemy(AL.pick(['collector', 'hound', 'wraith']), run.act);
+      var minion = AL.makeEnemy(AL.pick(['inspector', 'pantry_rat', 'freezer_ghost']), run.act);
       minion.x = enemy.x + 190;
       combat.enemies.push(minion);
       events.push({ kind: 'summon', enemy: minion });
@@ -65,4 +67,17 @@ AL.checkBossPhase = function (enemy) {
     return true;
   }
   return false;
+};
+
+// Total damage the living enemies will deal next turn (the planning strip).
+AL.incomingDamage = function (combat) {
+  var total = 0;
+  combat.enemies.forEach(function (e) {
+    if (e.hp <= 0) return;
+    var intent = enemyIntent(e, combat);
+    if (intent.kind === 'attack' || intent.kind === 'multi') {
+      total += statusDamage(intent.dmg, e, combat.player) * (intent.hits || 1);
+    }
+  });
+  return total;
 };
