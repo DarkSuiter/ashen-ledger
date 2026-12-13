@@ -48,7 +48,7 @@ AL.executeIntent = function (run, combat, enemy) {
   } else if (intent.kind === 'summon') {
     enemy.summons = (enemy.summons || 0) + 1;
     if (enemy.summons <= 2 && combat.enemies.filter(function (e) { return e.hp > 0; }).length < 3) {
-      var minion = AL.makeEnemy(AL.pick(['inspector', 'pantry_rat', 'freezer_ghost']), run.act);
+      var minion = AL.makeEnemy(AL.pick(['heckler', 'monkey', 'ghost_act']), run.act);
       minion.x = enemy.x + 190;
       combat.enemies.push(minion);
       events.push({ kind: 'summon', enemy: minion });

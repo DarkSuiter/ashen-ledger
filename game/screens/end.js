@@ -1,4 +1,4 @@
-// end.js — victory and defeat screens with the full service record.
+// end.js — victory and defeat screens with the full show record.
 function endScreen(ctx, game) {
   var run = game.run;
   var won = game.screen === 'victory';
@@ -11,35 +11,35 @@ function endScreen(ctx, game) {
     ctx.fillStyle = '#A8321F';
     ctx.font = '900 64px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('FIVE STARS. SERVICE COMPLETE.', 640, 238);
+    ctx.fillText('STANDING OVATION. SHOW COMPLETE.', 640, 238);
     ctx.fillStyle = '#2B2118';
     ctx.font = 'italic 700 23px Arial, sans-serif';
-    ctx.fillText('The Final Critic asks for the recipe. The kitchen cheers. Dessert, at last, is served.', 640, 276);
+    ctx.fillText('The Grand Impresario bows. The tent roars. The finale, at last, is yours.', 640, 276);
   } else {
     AL.drawIcon(ctx, 'skull', 640, 150, 92, '#E4572E');
     ctx.fillStyle = '#B02A1E';
     ctx.font = '900 64px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('SHUT DOWN BY THE CRITICS', 640, 238);
+    ctx.fillText('THE TENT GOES DARK', 640, 238);
     ctx.fillStyle = '#2B2118';
     ctx.font = 'italic 700 23px Arial, sans-serif';
-    ctx.fillText('The review is merciless, Course ' + run.act + ', Room ' + run.floor + '. The pot boiled over.', 640, 276);
+    ctx.fillText('The crowd drifts home, Act ' + run.act + ', Stop ' + run.floor + '. The fifth ball fell.', 640, 276);
   }
-  // Service record
+  // Show record
   var s = run.stats;
   var rows = [
     ['Seed', String(run.seed)],
-    ['Reached', 'Course ' + run.act + ' · Room ' + run.floor],
+    ['Reached', 'Act ' + run.act + ' · Stop ' + run.floor],
     ['Combats fought', String(s.combats)],
     ['Turns taken', String(s.turns)],
     ['Cards played', String(s.cardsPlayed)],
     ['Damage dealt', String(s.damageDealt)],
     ['Damage taken', String(s.damageTaken)],
-    ['Foes 86\'d', String(s.kills) + '  (' + s.elites + ' elites, ' + s.bosses + ' bosses)'],
-    ['Highest Heat', '×' + s.maxHeat],
-    ['Coins earned', String(s.goldEarned)],
+    ['Foes felled', String(s.kills) + '  (' + s.elites + ' elites, ' + s.bosses + ' bosses)'],
+    ['Highest Juggle', '×' + s.maxJuggle],
+    ['Tickets earned', String(s.goldEarned)],
     ['Final deck', run.deck.length + ' cards'],
-    ['Tools carried', run.relics.length + ' / ' + AL.relics.length]
+    ['Props carried', run.relics.length + ' / ' + AL.relics.length]
   ];
   var px = 390, py = 306, pw = 500;
   ctx.fillStyle = 'rgba(255,249,236,0.96)';
@@ -61,7 +61,7 @@ function endScreen(ctx, game) {
     ctx.textAlign = 'right';
     ctx.fillText(row[1], px + pw - 28, y);
   });
-  // Tool row
+  // Prop row
   var rx = 640 - run.relics.length * 24;
   run.relics.forEach(function (id) {
     AL.drawIcon(ctx, AL.relicById[id].icon, rx + 20, py + rows.length * 30 + 52, 34, '#D94F30');

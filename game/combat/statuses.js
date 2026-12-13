@@ -1,4 +1,4 @@
-// statuses.js — Block, Vulnerable, Weak, Strength and Sear arithmetic for both sides.
+// statuses.js — Block, Vulnerable, Weak, Strength and Dizzy arithmetic for both sides.
 function statusDamage(base, attacker, defender) {
   var dmg = base + (attacker.str || 0);
   if (attacker.weak > 0) dmg = Math.floor(dmg * 0.75);
@@ -18,13 +18,13 @@ AL.applyStatus = function (target, kind, amount) {
   if (!amount) return;
   target[kind] = (target[kind] || 0) + amount;
 };
-// End-of-turn decay: Vulnerable and Weak tick down, Sear burns then fades.
+// End-of-turn decay: Vulnerable and Weak tick down, Dizzy stings then fades.
 AL.tickStatuses = function (unit) {
   var events = [];
-  if (unit.sear > 0) {
-    var burn = AL.dealDamage(unit, unit.sear);
-    events.push({ kind: 'sear', amount: unit.sear, lost: burn.lost });
-    unit.sear = Math.max(0, unit.sear - 1);
+  if (unit.dizzy > 0) {
+    var burn = AL.dealDamage(unit, unit.dizzy);
+    events.push({ kind: 'dizzy', amount: unit.dizzy, lost: burn.lost });
+    unit.dizzy = Math.max(0, unit.dizzy - 1);
   }
   if (unit.vuln > 0) unit.vuln--;
   if (unit.weak > 0) unit.weak--;
@@ -36,6 +36,6 @@ AL.statusChips = function (unit) {
   if (unit.str) chips.push({ icon: 'sword', text: (unit.str > 0 ? '+' : '') + unit.str + ' STR', color: '#FFD98A' });
   if (unit.vuln > 0) chips.push({ icon: 'crack', text: unit.vuln + ' VULN', color: '#FF9A7A' });
   if (unit.weak > 0) chips.push({ icon: 'wind', text: unit.weak + ' WEAK', color: '#BFE3D8' });
-  if (unit.sear > 0) chips.push({ icon: 'flame', text: unit.sear + ' SEAR', color: '#FFB347' });
+  if (unit.dizzy > 0) chips.push({ icon: 'crack', text: unit.dizzy + ' DIZZY', color: '#FFB347' });
   return chips;
 };

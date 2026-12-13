@@ -1,4 +1,4 @@
-// map.js (render) — branching menu: lit travelled path, glowing choices, boss critic at the top.
+// map.js (render) — branching tour route: lit travelled path, glowing choices, boss at the top.
 function mapNodePositions(map, area) {
   var rows = map.rows.length;
   map.rows.forEach(function (row, r) {
@@ -24,7 +24,7 @@ AL.drawMapPanel = function (ctx, run, map, area, interactive) {
   ctx.fillStyle = map.act === run.act ? '#A8321F' : 'rgba(43,33,24,0.7)';
   ctx.font = '900 23px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(['STARTER','MAIN','DESSERT'][map.act - 1] + ' · ' + AL.bosses[map.act - 1].name.toUpperCase(),
+  ctx.fillText(['MATINEE','EVENING','FINALE'][map.act - 1] + ' · ' + AL.bosses[map.act - 1].name.toUpperCase(),
     area.x + area.w / 2, area.y - 56, area.w + 52);
   // Edges
   map.nodes.forEach(function (node) {
@@ -78,9 +78,9 @@ AL.drawMapPanel = function (ctx, run, map, area, interactive) {
 };
 AL.drawMapLegend = function (ctx, x, y) {
   var items = [
-    ['sword', 'Kitchen fight', '#D94F30'], ['skull', 'Elite = tool', '#B03A5B'],
-    ['flame', 'Staff meal', '#3E7A4E'], ['coin', 'Pantry shop', '#B87A00'],
-    ['bell', 'Event', '#14665E'], ['crown', 'Boss ends course', '#B02A1E']
+    ['sword', 'Ring fight', '#D94F30'], ['skull', 'Elite = prop', '#B03A5B'],
+    ['flame', 'Intermission', '#3E7A4E'], ['coin', 'Prop shop', '#B87A00'],
+    ['bell', 'Event', '#14665E'], ['crown', 'Boss ends act', '#B02A1E']
   ];
   ctx.font = '800 20px Arial, sans-serif';
   var cx = x;

@@ -1,4 +1,4 @@
-// hud.js — persistent run HUD: game title, HP, coins, course, tools, tonics, energy, piles.
+// hud.js — persistent run HUD: game title, HP, tickets, act, props, elixirs, energy, piles.
 function hudBar(ctx, run, opts) {
   opts = opts || {};
   ctx.fillStyle = '#A8321F';
@@ -10,12 +10,12 @@ function hudBar(ctx, run, opts) {
   // Game title, big, top-left on every screen
   ctx.fillStyle = '#FFF9EC';
   ctx.font = '900 31px Arial, sans-serif';
-  ctx.fillText('SIMMER & SERVE', 18, 29);
+  ctx.fillText('BIG TOP JUGGLE', 18, 29);
   // HP
-  AL.drawIcon(ctx, 'heart', 342, 28, 28, '#FFD98A');
+  AL.drawIcon(ctx, 'heart', 330, 28, 28, '#FFD98A');
   ctx.fillStyle = '#FFF9EC';
   ctx.font = '900 26px Arial, sans-serif';
-  ctx.fillText(run.hp + '/' + run.maxHp, 362, 29);
+  ctx.fillText(run.hp + '/' + run.maxHp, 350, 29);
   if (opts.block) {
     AL.drawIcon(ctx, 'shield', 472, 28, 28, '#BFE0F2');
     ctx.fillStyle = '#BFE0F2';
@@ -25,21 +25,21 @@ function hudBar(ctx, run, opts) {
   AL.drawIcon(ctx, 'coin', 548, 28, 28, '#FFD98A');
   ctx.fillStyle = '#FFD98A';
   ctx.fillText(String(run.gold), 568, 29);
-  // Course / room
+  // Act / stop
   ctx.fillStyle = '#FFF9EC';
   ctx.font = '900 21px Arial, sans-serif';
-  var courseNames = ['STARTER', 'MAIN', 'DESSERT'];
-  ctx.fillText(courseNames[run.act - 1] + ' · ROOM ' + run.floor, 640, 29);
-  // Tools: icon chips (tooltip names them)
+  var actNames = ['MATINEE', 'EVENING', 'FINALE'];
+  ctx.fillText(actNames[run.act - 1] + ' · STOP ' + run.floor, 640, 29);
+  // Props: icon chips (tooltip names them)
   var rx = 846;
   run.relics.slice(0, 4).forEach(function (id) {
-    var tool = AL.relicById[id];
+    var prop = AL.relicById[id];
     ctx.fillStyle = 'rgba(255,249,236,0.16)';
     AL.roundRect(ctx, rx, 9, 36, 38, 9); ctx.fill();
     ctx.strokeStyle = 'rgba(255,217,138,0.8)'; ctx.lineWidth = 2;
     AL.roundRect(ctx, rx, 9, 36, 38, 9); ctx.stroke();
-    AL.drawIcon(ctx, tool.icon, rx + 18, 28, 25, '#FFD98A');
-    AL.ui.relicTips.push({ x: rx, y: 9, w: 36, h: 38, text: tool.name + ' — ' + tool.text });
+    AL.drawIcon(ctx, prop.icon, rx + 18, 28, 25, '#FFD98A');
+    AL.ui.relicTips.push({ x: rx, y: 9, w: 36, h: 38, text: prop.name + ' — ' + prop.text });
     rx += 40;
   });
   if (run.relics.length > 4) {
@@ -47,7 +47,7 @@ function hudBar(ctx, run, opts) {
     ctx.font = '900 19px Arial, sans-serif';
     ctx.fillText('+' + (run.relics.length - 4), rx + 2, 29);
   }
-  // Tonics
+  // Elixirs
   var px = 1048;
   for (var i = 0; i < 3; i++) {
     ctx.fillStyle = 'rgba(255,249,236,0.12)';
@@ -135,7 +135,7 @@ AL.drawContentStrip = function (ctx) {
   ctx.textAlign = 'center';
   ctx.fillText(AL.contentStrip(), 640, 713);
 };
-// Tooltip for hovered tool/tonic.
+// Tooltip for hovered prop/elixir.
 AL.drawTooltip = function (ctx) {
   var m = AL.ui.mouse;
   for (var i = 0; i < AL.ui.relicTips.length; i++) {

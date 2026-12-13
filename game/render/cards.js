@@ -1,4 +1,4 @@
-// cards.js — parchment recipe-card faces and the hand fan; Heat-scaled numbers shown live.
+// cards.js — showbill card faces and the hand fan; Juggle-scaled numbers shown live.
 function cardTypeColor(type) {
   return { Attack: '#D94F30', Skill: '#14665E', Power: '#7C4DBD' }[type] || '#888888';
 }
@@ -61,7 +61,7 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   }
   ctx.textAlign = 'left';
   ctx.fillText(stats.displayName, -w / 2 + w * 0.30, -h / 2 + h * 0.10);
-  // Art window: big icon over a steaming-pot backdrop
+  // Art window: big icon over a striped tent backdrop
   var artY = -h / 2 + h * 0.215;
   var artH = h * 0.225;
   var artGrad = ctx.createLinearGradient(0, artY, 0, artY + artH);
@@ -111,11 +111,11 @@ AL.drawCardFace = function (ctx, entry, cx, cy, w, h, opts) {
   ctx.fillStyle = '#2B2118';
   ctx.font = '800 ' + Math.round(textSize) + 'px Arial, sans-serif';
   AL.wrapText(ctx, stats.displayText, 0, textY, w - 18, textSize * 1.22, 4);
-  if (opts.combat && (stats.heatDmg || stats.heatBlock)) {
-    var scaled = AL.heatScaled(stats, opts.combat);
+  if (opts.combat && (stats.juggleDmg || stats.juggleBlock || stats.dmg || stats.block)) {
+    var scaled = AL.juggleScaled(stats, opts.combat, AL.game ? AL.game.run : null);
     var label = null;
-    if (stats.heatDmg && scaled.dmg !== stats.dmg) label = 'Deal ' + stats.dmg + ' → ' + scaled.dmg;
-    if (stats.heatBlock && scaled.block !== (stats.block || 0)) {
+    if (stats.dmg && scaled.dmg !== stats.dmg) label = 'Deal ' + stats.dmg + ' → ' + scaled.dmg;
+    if ((stats.block || stats.juggleBlock) && scaled.block !== (stats.block || 0)) {
       label = 'Block ' + (stats.block || 0) + ' → ' + scaled.block;
     }
     if (label) {
@@ -153,7 +153,7 @@ AL.drawHand = function (ctx, run, combat) {
   // Cards never overlap: width shrinks as the hand grows, 8px gap kept,
   // bottom edge rests at y=690, clear of the content strip at 694.
   var gap = 8;
-  var cardW = Math.min(154, Math.floor((800 - (n - 1) * gap) / n));
+  var cardW = Math.min(146, Math.floor((800 - (n - 1) * gap) / n));
   var cardH = Math.round(cardW * 200 / 144);
   var spread = cardW + gap;
   var startX = 640 - (n - 1) * spread / 2;

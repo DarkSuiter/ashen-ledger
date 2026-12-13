@@ -1,4 +1,4 @@
-// reward.js — choose-a-card reward, staff meal, pantry shop and kitchen events.
+// reward.js — choose-a-card reward, intermission, prop shop and big-top events.
 function rewardScreen(ctx, game) {
   var run = game.run;
   var reward = game.reward;
@@ -12,9 +12,9 @@ function rewardScreen(ctx, game) {
   ctx.fillText('CHOOSE A CARD', 470, 128);
   ctx.fillStyle = '#2B2118';
   ctx.font = '700 22px Arial, sans-serif';
-  ctx.fillText('Service spoils: +' + reward.gold + ' coins' +
-    (reward.relicName ? ' · new tool: ' + reward.relicName : '') +
-    (reward.potionName ? ' · tonic: ' + reward.potionName : ''), 470, 162);
+  ctx.fillText('Show spoils: +' + reward.gold + ' tickets' +
+    (reward.relicName ? ' · new prop: ' + reward.relicName : '') +
+    (reward.potionName ? ' · elixir: ' + reward.potionName : ''), 470, 162);
   // Three big choices
   reward.cards.forEach(function (entry, i) {
     var cx = 230 + i * 240;
@@ -81,14 +81,14 @@ function rewardScreen(ctx, game) {
 }
 window.AL = window.AL || {};
 AL.drawReward = rewardScreen;
-// Staff meal: heal or upgrade — one choice, then back to service.
+// Intermission: heal or upgrade — one choice, then back to the ring.
 AL.drawRest = function (ctx, game) {
   var run = game.run;
   AL.drawBackground(ctx, run.act);
   ctx.fillStyle = 'rgba(255,243,220,0.45)';
   ctx.fillRect(0, 56, 1280, 664);
   AL.drawHud(ctx, run, {});
-  // Staff-meal pot
+  // Intermission rest
   AL.drawIcon(ctx, 'flame', 640, 300, 190, '#FF7A33');
   AL.drawIcon(ctx, 'flame', 640, 316, 120, '#D94F30');
   AL.drawIcon(ctx, 'flame', 640, 330, 64, '#FFE3B0');
@@ -100,12 +100,12 @@ AL.drawRest = function (ctx, game) {
   ctx.fillStyle = '#A8321F';
   ctx.font = '900 50px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('STAFF MEAL', 640, 150);
+  ctx.fillText('INTERMISSION', 640, 150);
   ctx.fillStyle = '#2B2118';
   ctx.font = '700 22px Arial, sans-serif';
-  ctx.fillText('The critics cannot reach this table. Choose one:', 640, 188);
+  ctx.fillText('The crowd cannot reach backstage. Choose one:', 640, 188);
   var healAmt = Math.round(run.maxHp * 0.3);
-  AL.drawButton(ctx, 330, 470, 280, 84, 'EAT — HEAL ' + healAmt + ' HP', { action: 'restHeal', primary: true, fontSize: 23 });
+  AL.drawButton(ctx, 330, 470, 280, 84, 'REST — HEAL ' + healAmt + ' HP', { action: 'restHeal', primary: true, fontSize: 23 });
   AL.drawButton(ctx, 670, 470, 280, 84, 'UPGRADE A CARD', { action: 'restUpgrade', fontSize: 23 });
   ctx.fillStyle = 'rgba(43,33,24,0.75)';
   ctx.font = '700 18px Arial, sans-serif';
@@ -133,7 +133,7 @@ AL.drawUpgradePicker = function (ctx, game) {
   });
   AL.drawContentStrip(ctx);
 };
-// Pantry shop: buy cards / tool / tonic, or pay to remove a card.
+// Prop shop: buy cards / prop / elixir, or pay to remove a card.
 AL.drawShop = function (ctx, game) {
   var run = game.run;
   var shop = game.shop;
@@ -144,10 +144,10 @@ AL.drawShop = function (ctx, game) {
   ctx.fillStyle = '#A8321F';
   ctx.font = '900 50px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('PANTRY SHOP', 640, 126);
+  ctx.fillText('PROP SHOP', 640, 126);
   ctx.fillStyle = '#2B2118';
   ctx.font = '700 21px Arial, sans-serif';
-  ctx.fillText('"Fresh this morning, chef."  ·  You have ' + run.gold + ' coins', 640, 160);
+  ctx.fillText('"Step right up, juggler."  ·  You have ' + run.gold + ' tickets', 640, 160);
   shop.cards.forEach(function (item, i) {
     var cx = 230 + i * 240;
     if (item.sold) {
@@ -159,11 +159,11 @@ AL.drawShop = function (ctx, game) {
     var hover = Math.abs(AL.ui.mouse.x - cx) < 100 && Math.abs(AL.ui.mouse.y - 360) < 150;
     AL.drawCardFace(ctx, item.entry, cx, hover ? 350 : 360, 196, 274, { hover: hover });
     var afford = run.gold >= item.price;
-    AL.drawButton(ctx, cx - 80, 516, 160, 48, item.price + ' COINS', {
+    AL.drawButton(ctx, cx - 80, 516, 160, 48, item.price + ' TIX', {
       action: 'shopCard', data: i, primary: afford, fontSize: 20
     });
   });
-  // Right column: tool, tonic, removal, leave
+  // Right column: prop, elixir, removal, leave
   var rx = 960;
   ctx.fillStyle = 'rgba(255,249,236,0.96)';
   AL.roundRect(ctx, rx, 190, 292, 420, 16); ctx.fill();
@@ -180,7 +180,7 @@ AL.drawShop = function (ctx, game) {
     ctx.font = '700 15px Arial, sans-serif';
     ctx.fillStyle = 'rgba(43,33,24,0.8)';
     AL.wrapText(ctx, relic.text, rx + 72, ry + 30, 205, 19, 2);
-    AL.drawButton(ctx, rx + 72, ry + 58, 150, 42, shop.relic.price + ' COINS', { action: 'shopRelic', primary: run.gold >= shop.relic.price, fontSize: 18 });
+    AL.drawButton(ctx, rx + 72, ry + 58, 150, 42, shop.relic.price + ' TIX', { action: 'shopRelic', primary: run.gold >= shop.relic.price, fontSize: 18 });
     ry += 128;
   }
   if (shop.potion && !shop.potion.sold) {
@@ -193,7 +193,7 @@ AL.drawShop = function (ctx, game) {
     ctx.font = '700 15px Arial, sans-serif';
     ctx.fillStyle = 'rgba(43,33,24,0.8)';
     AL.wrapText(ctx, potion.text, rx + 72, ry + 30, 205, 19, 2);
-    AL.drawButton(ctx, rx + 72, ry + 58, 150, 42, shop.potion.price + ' COINS', { action: 'shopPotion', primary: run.gold >= shop.potion.price, fontSize: 18 });
+    AL.drawButton(ctx, rx + 72, ry + 58, 150, 42, shop.potion.price + ' TIX', { action: 'shopPotion', primary: run.gold >= shop.potion.price, fontSize: 18 });
     ry += 128;
   }
   if (!shop.removed) {
@@ -203,13 +203,13 @@ AL.drawShop = function (ctx, game) {
     ctx.fillText('Remove a card', rx + 24, ry + 8);
     ctx.font = '700 15px Arial, sans-serif';
     ctx.fillStyle = 'rgba(43,33,24,0.8)';
-    ctx.fillText('Thin the deck. Sharpen the menu.', rx + 24, ry + 32);
-    AL.drawButton(ctx, rx + 24, ry + 48, 170, 42, shop.removePrice + ' COINS', { action: 'shopRemove', primary: run.gold >= shop.removePrice, fontSize: 18 });
+    ctx.fillText('Thin the deck. Sharpen the act.', rx + 24, ry + 32);
+    AL.drawButton(ctx, rx + 24, ry + 48, 170, 42, shop.removePrice + ' TIX', { action: 'shopRemove', primary: run.gold >= shop.removePrice, fontSize: 18 });
   }
-  AL.drawButton(ctx, 510, 612, 260, 56, 'BACK TO SERVICE →', { action: 'shopLeave', primary: true, fontSize: 23 });
+  AL.drawButton(ctx, 510, 612, 260, 56, 'BACK TO THE RING →', { action: 'shopLeave', primary: true, fontSize: 23 });
   AL.drawContentStrip(ctx);
 };
-// Card removal picker (from the pantry shop).
+// Card removal picker (from the prop shop).
 AL.drawRemovePicker = function (ctx, game) {
   var run = game.run;
   AL.drawBackground(ctx, run.act);
@@ -229,7 +229,7 @@ AL.drawRemovePicker = function (ctx, game) {
   });
   AL.drawContentStrip(ctx);
 };
-// Kitchen event with choices.
+// Big-top event with choices.
 AL.drawEvent = function (ctx, game) {
   var run = game.run;
   var ev = game.event;
@@ -253,7 +253,7 @@ AL.drawEvent = function (ctx, game) {
     ctx.font = '900 25px Arial, sans-serif';
     ctx.fillStyle = '#14665E';
     AL.wrapText(ctx, game.eventResult, 640, 410, 610, 32, 2);
-    AL.drawButton(ctx, 500, 486, 280, 60, 'BACK TO SERVICE →', { action: 'eventLeave', primary: true, fontSize: 21 });
+    AL.drawButton(ctx, 500, 486, 280, 60, 'BACK TO THE RING →', { action: 'eventLeave', primary: true, fontSize: 21 });
   } else {
     ev.choices.forEach(function (choice, i) {
       var y = 386 + i * 66;

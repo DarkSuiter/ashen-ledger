@@ -1,4 +1,4 @@
-// main.js — boot, screen flow (title → menu → combat → reward → boss → end) and combat screen.
+// main.js — boot, screen flow (title → tour route → combat → reward → boss → end) and combat screen.
 function bootGame() {
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
@@ -82,28 +82,28 @@ AL.drawTitle = function (ctx, game) {
   AL.drawBackground(ctx, 1);
   ctx.fillStyle = 'rgba(255,243,220,0.35)';
   ctx.fillRect(0, 0, 1280, 720);
-  AL.drawIcon(ctx, 'flame', 640, 138, 110, '#D94F30');
-  AL.drawIcon(ctx, 'flame', 640, 150, 70, '#E9A13B');
+  AL.drawIcon(ctx, 'bolt', 640, 138, 110, '#D94F30');
+  AL.drawIcon(ctx, 'bolt', 640, 150, 70, '#E9A13B');
   ctx.fillStyle = '#A8321F';
   ctx.font = '900 96px Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SIMMER & SERVE', 640, 292);
+  ctx.fillText('BIG TOP JUGGLE', 640, 292);
   ctx.fillStyle = '#14665E';
   ctx.font = '900 30px Arial, sans-serif';
-  ctx.fillText('EVERY CARD HEATS THE POT — DON\'T BOIL OVER', 640, 340);
+  ctx.fillText('EVERY CARD TOSSES ANOTHER BALL — DON\'T DROP THE ACT', 640, 340);
   ctx.fillStyle = 'rgba(43,33,24,0.9)';
   ctx.font = '700 21px Arial, sans-serif';
-  AL.wrapText(ctx, 'A roguelike deckbuilder in a night-market kitchen. Build your deck, read critic intents, ' +
-    'stack Heat to scale your cards — but at Heat ×5, the pot boils over. Three courses. One final critic.',
+  AL.wrapText(ctx, 'A roguelike deckbuilder under the big top. Build your deck, read foe intents, ride the ' +
+    'Spotlight, fill the Audience meter — but at Juggle ×5, the fifth ball drops. Three acts. One Grand Impresario.',
     640, 386, 860, 29, 3);
-  AL.drawButton(ctx, 490, 478, 300, 66, 'START SERVICE', { action: 'begin', primary: true, fontSize: 27 });
+  AL.drawButton(ctx, 490, 478, 300, 66, 'START THE SHOW', { action: 'begin', primary: true, fontSize: 27 });
   ctx.fillStyle = 'rgba(43,33,24,0.75)';
   ctx.font = '700 17px Arial, sans-serif';
-  ctx.fillText('Mouse or keys 1-9 to play cards · E to end turn · seed ' + game.run.seed + ' (add ?seed=N for a new menu)', 640, 584);
+  ctx.fillText('Mouse or keys 1-9 to play cards · E to end turn · seed ' + game.run.seed + ' (add ?seed=N for a new tour)', 640, 584);
   // Content inventory chips
   var c = AL.contentCounts();
-  var chips = [c.cards + ' cards', c.relics + ' tools', c.enemies + ' foes', c.elites + ' elites',
-    c.bosses + ' bosses', c.acts + ' courses', c.nodes + ' rooms', c.potions + ' tonics', c.events + ' events'];
+  var chips = [c.cards + ' cards', c.relics + ' props', c.enemies + ' foes', c.elites + ' elites',
+    c.bosses + ' bosses', c.acts + ' acts', c.nodes + ' stops', c.potions + ' elixirs', c.events + ' events'];
   ctx.font = '900 18px Arial, sans-serif';
   var totalW = chips.reduce(function (sum, t) { return sum + ctx.measureText(t).width + 44; }, 0);
   var cx = 640 - totalW / 2;
@@ -129,29 +129,29 @@ AL.drawMapScreen = function (ctx, game) {
     ctx.fillStyle = '#A8321F';
     ctx.font = '900 36px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('THE MENU — STARTER · MAIN · DESSERT', 640, 108);
+    ctx.fillText('THE TOUR — MATINEE · EVENING · FINALE', 640, 108);
     run.maps.forEach(function (map, i) {
       AL.drawMapPanel(ctx, run, map, { x: 70 + i * 410, y: 232, w: 330, h: 308 }, map.act === run.act);
     });
     AL.drawMapLegend(ctx, 30, 656);
-    AL.drawButton(ctx, 1006, 618, 240, 50, 'CURRENT COURSE', { action: 'toggleActs', fontSize: 19 });
+    AL.drawButton(ctx, 1006, 618, 240, 50, 'CURRENT ACT', { action: 'toggleActs', fontSize: 19 });
   } else {
     ctx.fillStyle = '#A8321F';
     ctx.font = '900 38px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CHOOSE YOUR NEXT ROOM', 640, 108);
+    ctx.fillText('CHOOSE YOUR NEXT STOP', 640, 108);
     ctx.fillStyle = 'rgba(43,33,24,0.85)';
     ctx.font = '700 20px Arial, sans-serif';
-    ctx.fillText('Glowing rooms are open. Every course ends at its boss critic.', 640, 136);
+    ctx.fillText('Glowing stops are open. Every act ends at its boss.', 640, 136);
     AL.drawMapPanel(ctx, run, run.maps[run.act - 1], { x: 390, y: 238, w: 500, h: 340 }, true);
-    AL.drawButton(ctx, 1006, 618, 240, 50, 'VIEW ALL 3 COURSES', { action: 'toggleActs', fontSize: 18 });
+    AL.drawButton(ctx, 1006, 618, 240, 50, 'VIEW ALL 3 ACTS', { action: 'toggleActs', fontSize: 18 });
     AL.drawMapLegend(ctx, 60, 656);
   }
   AL.drawContentStrip(ctx);
 };
 AL.enemyPositions = function (combat) {
   var living = combat.enemies;
-  var xs = living.length === 1 ? [880] : living.length === 2 ? [782, 1032] : [668, 872, 1076];
+  var xs = living.length === 1 ? [880] : living.length === 2 ? [782, 1032] : [700, 900, 1100];
   living.forEach(function (e, i) { e.x = xs[Math.min(i, xs.length - 1)]; e.y = 420; });
 };
 AL.drawCombatScreen = function (ctx, game) {
@@ -196,7 +196,9 @@ AL.drawCombatScreen = function (ctx, game) {
     }
     AL.ui.buttons.push({ x: enemy.x - 90, y: enemy.y - 210 * enemy.scale, w: 180, h: 230 * enemy.scale, action: 'enemy', index: i });
   });
-  AL.drawHeatMeter(ctx, combat);
+  AL.drawJuggleStrip(ctx, combat);
+  AL.drawShowbillPanel(ctx, run, combat);
+  AL.drawPlanStrip(ctx, run, combat);
   AL.drawEnergy(ctx, combat);
   AL.drawPiles(ctx, combat);
   AL.drawHand(ctx, run, combat);
@@ -228,8 +230,8 @@ AL.travelTo = function (node) {
     game.combat = AL.startCombat(run, node.type);
     game.targetIndex = 0;
     game.screen = 'combat';
-    AL.say(node.type === 'boss' ? AL.bosses[run.act - 1].name + ' takes a seat!'
-      : node.type === 'elite' ? 'Elite! A tool waits behind it.' : 'Order up — defend the kitchen!');
+    AL.say(node.type === 'boss' ? AL.bosses[run.act - 1].name + ' takes the ring!'
+      : node.type === 'elite' ? 'Elite! A prop waits behind it.' : 'Places, everyone — defend the ring!');
   } else if (node.type === 'rest') {
     game.screen = 'rest';
   } else if (node.type === 'shop') {
@@ -242,7 +244,7 @@ AL.travelTo = function (node) {
   }
 };
 AL.makeShop = function (run) {
-  var discount = AL.hasRelic(run, 'supplier_card') ? 0.75 : 1;
+  var discount = AL.hasRelic(run, 'season_pass') ? 0.75 : 1;
   function price(base) { return Math.round(base * discount); }
   var relicPool = AL.relics.filter(function (r) { return run.relics.indexOf(r.id) < 0; });
   return {
@@ -270,7 +272,7 @@ AL.afterNode = function () {
     run.act++;
     run.nodeId = null;
     AL.heal(run, Math.round(run.maxHp * 0.25));
-    AL.say('Course ' + run.act + ' — service gets harder.');
+    AL.say('Act ' + run.act + ' — the crowd gets harder.');
   }
   game.screen = 'map';
 };
@@ -284,13 +286,14 @@ AL.onCombatWon = function () {
   if (reward.relic === 'random') {
     var relic = AL.randomRelic(run);
     reward.relicName = relic ? relic.name : null;
-    if (AL.hasRelic(run, 'tip_envelope') && nodeType === 'elite') AL.gainGold(run, 25);
+    if (AL.hasRelic(run, 'tip_hat') && nodeType === 'elite') AL.gainGold(run, 25);
   }
   if (reward.potion === 'random') {
     var potion = AL.randomPotion(run);
     reward.potionName = potion ? potion.name : null;
   }
-  if (AL.hasRelic(run, 'soup_spoon')) AL.heal(run, 4);
+  if (AL.hasRelic(run, 'popcorn_stand')) AL.heal(run, 4);
+  if (AL.hasRelic(run, 'ticket_stub')) AL.gainGold(run, 8);
   game.reward = reward;
   game.screen = 'reward';
   AL.audio.coin();
@@ -304,16 +307,16 @@ AL.applyFxEvents = function (events) {
       AL.fx.shake = Math.min(1, AL.fx.shake + 0.35);
       AL.audio.hit();
     } else if (ev.kind === 'playerHit') {
-      AL.spawnNumber(252, 268, '−' + ev.amount, '#B02A1E', 46);
+      AL.spawnNumber(330, 268, '−' + ev.amount, '#B02A1E', 46);
       AL.audio.hurt();
     } else if (ev.kind === 'playerBlock') {
-      AL.spawnNumber(252, 268, '+' + ev.amount + ' BLOCK', '#14665E', 32);
+      AL.spawnNumber(330, 268, '+' + ev.amount + ' BLOCK', '#14665E', 32);
       AL.audio.block();
     } else if (ev.kind === 'enemyDead') {
       AL.spawnParticles(ev.enemy.x, ev.enemy.y - 80, '#FFF9EC', 34, 220);
-      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 190, '86\'D!', '#A8321F', 40);
-    } else if (ev.kind === 'boil_over') {
-      AL.spawnNumber(640, 330, 'BOIL OVER −' + ev.amount, '#B02A1E', 48);
+      AL.spawnNumber(ev.enemy.x, ev.enemy.y - 190, 'FELLED!', '#A8321F', 40);
+    } else if (ev.kind === 'dropped') {
+      AL.spawnNumber(640, 330, 'DROPPED! −' + ev.amount, '#B02A1E', 48);
       AL.spawnParticles(640, 430, '#D94F30', 30, 240);
       AL.audio.hurt();
     } else if (ev.kind === 'perfect') {
@@ -324,7 +327,7 @@ AL.applyFxEvents = function (events) {
       AL.fx.shake = 1;
     } else if (ev.kind === 'power') {
       AL.say(ev.name + ' takes hold.');
-      AL.audio.simmer();
+      AL.audio.calliope();
     } else if (ev.kind === 'intent') {
       // Enemy acting: brief label near the enemy.
       if (ev.enemy) AL.spawnNumber(ev.enemy.x, ev.enemy.y - 230 * ev.enemy.scale, ev.label, '#2B2118', 22);
@@ -359,7 +362,7 @@ AL.playHandCard = function (index) {
     AL.spawnCardTween(entry, 640, 560, target.x, target.y - 90 * target.scale);
   }
   var events = AL.playCard(game.run, combat, index, target);
-  if (combat.heat > 0) AL.audio.simmer();
+  if (combat.juggle > 0) AL.audio.calliope();
   AL.applyFxEvents(events);
   // Retarget if the target died.
   if (combat.enemies[game.targetIndex] && combat.enemies[game.targetIndex].hp <= 0) {
@@ -423,7 +426,7 @@ AL.handleAction = function (btn) {
     case 'upgradeCard':
       if (run.deck[btn.index] && !run.deck[btn.index].up) {
         run.deck[btn.index].up = true;
-        AL.audio.simmer();
+        AL.audio.calliope();
       }
       game.screen = 'map';
       break;
@@ -483,7 +486,7 @@ AL.applyEventChoice = function (run, choice) {
       run.hp -= 8;
       return r1 ? 'You gain the ' + r1.name + '. The skewer costs 8 HP.' : 'The skewer costs 8 HP. Nothing else remains.';
     }
-    case 'gold60': AL.gainGold(run, 60); return 'A shift at the stall pays 60 coins.';
+    case 'gold60': AL.gainGold(run, 60); return 'A shift at the booth pays 60 tickets.';
     case 'upgrade_random': {
       var pool = run.deck.filter(function (e) { return !e.up; });
       if (!pool.length) return 'Every card is already perfected.';
@@ -494,32 +497,32 @@ AL.applyEventChoice = function (run, choice) {
     case 'heal12': AL.heal(run, 12); return 'You heal 12 HP, family style.';
     case 'potion': {
       var p = AL.randomPotion(run);
-      return p ? 'You bottle a ' + p.name + '.' : 'Your tonic belt is full.';
+      return p ? 'You bottle a ' + p.name + '.' : 'Your elixir belt is full.';
     }
     case 'pay_rare':
       if (run.gold < 40) return 'You cannot pay. He keeps sharpening.';
       run.gold -= 40;
       var rare = AL.pick(AL.cards.filter(function (c) { return c.rarity === 'rare'; }));
       run.deck.push({ id: rare.id, up: false });
-      return 'He smiles. The knife roll holds ' + rare.name + '.';
+      return 'He smiles. The pin case holds ' + rare.name + '.';
     case 'steal':
       AL.gainGold(run, 45);
       run.pendingWeak = 1;
-      return '45 coins — and his glare follows you into the next fight (Weak).';
+      return '45 tickets — and his glare follows you into the next fight (Weak).';
     case 'dive':
-      if (AL.rng() < 0.5) { AL.gainGold(run, 90); return 'You grab 90 coins and slam the door.'; }
+      if (AL.rng() < 0.5) { AL.gainGold(run, 90); return 'You grab 90 tickets and slam the door.'; }
       run.hp -= 10;
       return 'Something in the cold takes 10 HP instead.';
-    case 'gold30': AL.gainGold(run, 30); return 'The labeled tubs sell for 30 coins.';
+    case 'gold30': AL.gainGold(run, 30); return 'The labeled crates sell for 30 tickets.';
     case 'maxhp8':
       run.maxHp += 8; AL.heal(run, 8);
       return 'A properly sealed door steadies you: +8 max HP.';
     case 'sell_card': {
-      var idx = run.deck.findIndex(function (e) { return AL.cardById[e.id].rarity === 'starter' && e.id !== 'boil_over'; });
-      if (idx < 0) return 'She finds no recipe worth buying.';
+      var idx = run.deck.findIndex(function (e) { return AL.cardById[e.id].rarity === 'starter' && e.id !== 'dropped_ball'; });
+      if (idx < 0) return 'She finds no story worth buying.';
       var sold = run.deck.splice(idx, 1)[0];
       AL.gainGold(run, 35);
-      return 'She buys your ' + AL.cardById[sold.id].name + ' recipe for 35 coins.';
+      return 'She buys your ' + AL.cardById[sold.id].name + ' story for 35 tickets.';
     }
     case 'buy_card':
       if (run.gold < 50) return 'Her blends cost more than you carry.';
@@ -537,12 +540,12 @@ AL.applyEventChoice = function (run, choice) {
     case 'upgrade_heal': {
       var pool2 = run.deck.filter(function (e) { return !e.up; });
       AL.heal(run, 6);
-      if (!pool2.length) return 'Their menu heals 6 HP.';
+      if (!pool2.length) return 'Their showbill heals 6 HP.';
       var e2 = AL.pick(pool2);
       e2.up = true;
-      return 'Their menu upgrades ' + AL.cardById[e2.id].name + ' and heals 6 HP.';
+      return 'Their showbill upgrades ' + AL.cardById[e2.id].name + ' and heals 6 HP.';
     }
-    case 'gold25': AL.gainGold(run, 25); return 'Their queue moves to you: 25 coins.';
+    case 'gold25': AL.gainGold(run, 25); return 'Their queue moves to you: 25 tickets.';
     default: return 'Service goes on. You walk back.';
   }
 };

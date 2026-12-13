@@ -1,4 +1,4 @@
-// map-gen.js — branching menu per course; every path is guaranteed to reach the boss.
+// map-gen.js — branching tour route per act; every path is guaranteed to reach the boss.
 function generateBranchingMap(act) {
   var widths = [2, 3, 3, 2, 3, 3, 2, 1];
   var rows = [];
@@ -68,8 +68,8 @@ AL.reachableNodes = function (run) {
 };
 AL.nodeLabel = function (type) {
   return {
-    combat: 'Kitchen Fight', elite: 'Elite = tool', rest: 'Staff Meal: heal / upgrade',
-    shop: 'Pantry Shop', event: 'Event', boss: 'BOSS'
+    combat: 'Ring Fight', elite: 'Elite = prop', rest: 'Intermission: heal / upgrade',
+    shop: 'Prop Shop', event: 'Event', boss: 'BOSS'
   }[type] || type;
 };
 AL.nodeGlyph = function (type) {

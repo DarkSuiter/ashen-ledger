@@ -9,65 +9,71 @@ function stageShotState(name, seed) {
   AL.fx.time = 2.35;
   function midRunDeck() {
     return [
-      { id: 'knife_work', up: true }, { id: 'knife_work', up: false },
-      { id: 'knife_work', up: false }, { id: 'apron_guard', up: true },
-      { id: 'apron_guard', up: false }, { id: 'apron_guard', up: false },
-      { id: 'simmer', up: true }, { id: 'boil_over', up: false },
-      { id: 'chili_jab', up: false }, { id: 'pot_lid', up: false },
-      { id: 'skewer', up: false }, { id: 'sizzle_chain', up: true },
-      { id: 'flambe_pan', up: false }, { id: 'hot_sauce', up: false },
-      { id: 'recipe_book', up: false }, { id: 'walkin_door', up: false },
-      { id: 'service_bell', up: false }, { id: 'burner_heart', up: false }
+      { id: 'pin_throw', up: true }, { id: 'pin_throw', up: false },
+      { id: 'pin_throw', up: false }, { id: 'canvas_guard', up: true },
+      { id: 'canvas_guard', up: false }, { id: 'canvas_guard', up: false },
+      { id: 'toss', up: true }, { id: 'dropped_ball', up: false },
+      { id: 'flaming_pin', up: false }, { id: 'hoop_shield', up: false },
+      { id: 'knife_fan', up: false }, { id: 'double_toss', up: true },
+      { id: 'fire_hoop', up: false }, { id: 'torch_oil', up: false },
+      { id: 'showbill', up: false }, { id: 'iron_cage', up: false },
+      { id: 'calliope_blast', up: false }, { id: 'showmans_heart', up: false },
+      { id: 'encore_bow', up: false }, { id: 'trapeze_swing', up: false }
     ];
   }
   if (name === 'combat') {
-    // Cover: Main-course elite fight, 3 foes, Heat x3, incoming 22 vs Block 11.
+    // Cover: Evening elite fight, 3 foes, Juggle x3, CRIMSON spotlight,
+    // Audience 7/10, incoming 22 vs Block 11, lethal plan in hand.
     run.act = 2;
     run.floor = 9;
     run.hp = 47;
     run.maxHp = 80;
     run.gold = 186;
     run.deck = midRunDeck();
-    run.relics = ['early_burner', 'prep_list', 'soup_spoon', 'pilot_light'];
-    run.potions = ['chili_oil', 'broth_cup'];
+    run.relics = ['opening_fanfare', 'cue_sheet', 'popcorn_stand', 'first_ball'];
+    run.potions = ['fire_breath', 'chalk_dust'];
     var combat = AL.startCombat(run, 'elite');
-    combat.enemies = [AL.makeEnemy('rival_chef', 2), AL.makeEnemy('critic', 2), AL.makeEnemy('inspector', 2)];
+    combat.enemies = [AL.makeEnemy('human_cannonball', 2), AL.makeEnemy('theatre_critic', 2), AL.makeEnemy('heckler', 2)];
     combat.enemies[0].hp = 58;
     combat.enemies[0].intentIndex = 0; // attack 14
-    combat.enemies[1].hp = 31;
-    combat.enemies[1].intentIndex = 1; // buff +2 STR (shield/buff badge)
+    combat.enemies[1].hp = 27;
+    combat.enemies[1].intentIndex = 1; // buff +2 STR
     combat.enemies[1].vuln = 2;
-    combat.enemies[1].sear = 3;
+    combat.enemies[1].dizzy = 3;
     combat.enemies[2].hp = 38;
-    combat.enemies[2].intentIndex = 0; // attack 8, next: clipboard block
+    combat.enemies[2].intentIndex = 0; // attack 8, next: hides in crowd
     combat.turn = 4;
     combat.firstCardFree = false;
     combat.energy = 2;
-    combat.heat = 3;
+    combat.juggle = 3;
+    combat.audience = 7;
+    combat.spotlightIndex = 0; // CRIMSON: Attacks +2
+    combat.log = ['Flaming Pin hits 15 · Juggle ×2', 'Audience +2 — crowd gasps', 'Hoop Shield +11 Block'];
     combat.player.hp = 47;
     combat.player.block = 11;
     combat.player.str = 1;
     combat.hand = [
-      { id: 'pot_lid', up: false },
-      { id: 'flambe_pan', up: false },
-      { id: 'knife_work', up: true },
-      { id: 'boil_over', up: false },
-      { id: 'chili_jab', up: false }
+      { id: 'hoop_shield', up: false },
+      { id: 'fire_hoop', up: false },
+      { id: 'pin_throw', up: true },
+      { id: 'dropped_ball', up: false },
+      { id: 'flaming_pin', up: false }
     ];
     combat.drawPile = run.deck.slice(0, 6);
     combat.discardPile = run.deck.slice(7, 13);
-    combat.exhaustPile = [{ id: 'recipe_book', up: false }];
+    combat.exhaustPile = [{ id: 'showbill', up: false }];
     game.combat = combat;
     game.targetIndex = 0;
     game.screen = 'combat';
     game.message = '';
     AL.enemyPositions(combat);
-    // Frozen feel: damage number mid-pop, card mid-tween with trail, sear burst.
-    AL.fx.numbers.push({ x: combat.enemies[0].x + 118, y: 262, text: '−23', color: '#B02A1E', size: 62, age: 0.1, life: 1.1 });
-    AL.fx.numbers.push({ x: 392, y: 176, text: '+11 BLOCK', color: '#14665E', size: 34, age: 0.35, life: 1.1 });
-    var tween = { entry: { id: 'sizzle_chain', up: true }, x: 548, y: 302, tx: combat.enemies[0].x, ty: 330, age: 0.2, life: 0.45, trail: [] };
+    // Frozen feel: payoff number mid-pop, card mid-tween with trail, confetti burst.
+    AL.fx.numbers.push({ x: combat.enemies[0].x + 64, y: 272, text: '−23', color: '#B02A1E', size: 68, age: 0.1, life: 1.1 });
+    AL.fx.numbers.push({ x: combat.enemies[0].x + 64, y: 314, text: 'CHAIN ×3!', color: '#A8321F', size: 34, age: 0.1, life: 1.1 });
+    AL.fx.numbers.push({ x: 512, y: 206, text: '+11 BLOCK', color: '#14665E', size: 34, age: 0.35, life: 1.1 });
+    var tween = { entry: { id: 'double_toss', up: true }, x: 560, y: 320, tx: combat.enemies[0].x, ty: 330, age: 0.2, life: 0.45, trail: [] };
     for (var i = 0; i < 10; i++) {
-      tween.trail.push({ x: 448 + i * 11, y: 382 - i * 8 });
+      tween.trail.push({ x: 460 + i * 11, y: 392 - i * 8 });
     }
     AL.fx.tweens.push(tween);
     for (var p = 0; p < 26; p++) {
@@ -76,13 +82,13 @@ function stageShotState(name, seed) {
         x: combat.enemies[0].x + Math.cos(a) * (26 + (p % 5) * 9),
         y: 308 + Math.sin(a) * (20 + (p % 4) * 8),
         vx: 0, vy: 0, life: 1, age: 0.25,
-        color: p % 3 ? '#E9A13B' : '#D94F30', size: 2.5 + (p % 4)
+        color: ['#D94F30', '#E9A13B', '#1F7A72', '#B03A5B'][p % 4], size: 2.5 + (p % 4)
       });
     }
     run.stats.turns = 21;
     run.stats.cardsPlayed = 64;
     run.stats.damageDealt = 412;
-    run.stats.maxHeat = 5;
+    run.stats.maxJuggle = 5;
   } else if (name === 'map') {
     run.act = 2;
     run.floor = 9;
@@ -90,9 +96,9 @@ function stageShotState(name, seed) {
     run.maxHp = 80;
     run.gold = 186;
     run.deck = midRunDeck();
-    run.relics = ['early_burner', 'prep_list', 'soup_spoon', 'pilot_light'];
-    run.potions = ['chili_oil', 'broth_cup'];
-    // Mark a travelled path through Starter and into Main.
+    run.relics = ['opening_fanfare', 'cue_sheet', 'popcorn_stand', 'first_ball'];
+    run.potions = ['fire_breath', 'chalk_dust'];
+    // Mark a travelled path through Matinee and into Evening.
     [run.maps[0], run.maps[1]].forEach(function (map, mi) {
       var node = map.rows[0][0];
       var lastRow = mi === 0 ? 7 : 1;
@@ -109,23 +115,23 @@ function stageShotState(name, seed) {
     game.showAllActs = true;
     game.screen = 'map';
   } else if (name === 'shop') {
-    // Pantry shop: priced cards, a tool, a tonic and card removal.
+    // Prop shop: priced cards, a prop, an elixir and card removal.
     run.act = 2;
     run.floor = 11;
     run.hp = 52;
     run.maxHp = 80;
     run.gold = 214;
     run.deck = midRunDeck();
-    run.relics = ['early_burner', 'prep_list', 'soup_spoon', 'pilot_light'];
-    run.potions = ['chili_oil'];
+    run.relics = ['opening_fanfare', 'cue_sheet', 'popcorn_stand', 'first_ball'];
+    run.potions = ['fire_breath'];
     game.shop = {
       cards: [
-        { entry: { id: 'blazing_wok', up: false }, price: 150, sold: false },
-        { entry: { id: 'steam_ward', up: true }, price: 95, sold: false },
-        { entry: { id: 'grand_menu', up: false }, price: 150, sold: false }
+        { entry: { id: 'burning_hoop_finale', up: false }, price: 150, sold: false },
+        { entry: { id: 'velvet_ward', up: true }, price: 95, sold: false },
+        { entry: { id: 'grand_showbill', up: false }, price: 150, sold: false }
       ],
-      relic: { id: 'heat_lamp', price: 160, sold: false },
-      potion: { id: 'espresso', price: 45, sold: false },
+      relic: { id: 'spotlight_rig', price: 160, sold: false },
+      potion: { id: 'adrenaline', price: 45, sold: false },
       removePrice: 75,
       removed: false
     };
@@ -137,66 +143,70 @@ function stageShotState(name, seed) {
     run.maxHp = 80;
     run.gold = 214;
     run.deck = midRunDeck();
-    run.relics = ['early_burner', 'prep_list', 'soup_spoon', 'pilot_light', 'heat_lamp'];
-    run.potions = ['chili_oil'];
+    run.relics = ['opening_fanfare', 'cue_sheet', 'popcorn_stand', 'first_ball', 'spotlight_rig'];
+    run.potions = ['fire_breath'];
     game.reward = {
       gold: 42,
       cards: [
-        { id: 'blazing_wok', up: false },
-        { id: 'steam_ward', up: true },
-        { id: 'grand_menu', up: false }
+        { id: 'burning_hoop_finale', up: false },
+        { id: 'velvet_ward', up: true },
+        { id: 'grand_showbill', up: false }
       ],
-      relicName: 'Heat Lamp',
+      relicName: 'Spotlight Rig',
       potionName: null
     };
     game.screen = 'reward';
   } else if (name === 'boss') {
-    // Dessert boss, phase 2, Heat x4 — the payoff frame.
+    // Finale boss, phase 2, Juggle x4, Audience 8/10 — the payoff frame.
     run.act = 3;
     run.floor = 24;
     run.hp = 38;
     run.maxHp = 80;
     run.gold = 263;
     run.deck = midRunDeck().concat([
-      { id: 'blazing_wok', up: false }, { id: 'golden_toque', up: false },
-      { id: 'final_plating', up: true }, { id: 'tasting_spoon', up: false }
+      { id: 'burning_hoop_finale', up: false }, { id: 'golden_top_hat', up: false },
+      { id: 'final_bow', up: true }, { id: 'smelling_salts', up: false }
     ]);
-    run.relics = ['early_burner', 'prep_list', 'soup_spoon', 'pilot_light', 'heat_lamp', 'critics_star'];
-    run.potions = ['hot_oil', 'chicken_soup'];
+    run.relics = ['opening_fanfare', 'cue_sheet', 'popcorn_stand', 'first_ball', 'spotlight_rig', 'critics_star'];
+    run.potions = ['extra_ball', 'tonic_water'];
     var bossCombat = AL.startCombat(run, 'boss');
     var king = bossCombat.enemies[0];
     king.hp = 96;
     king.phase2 = true;
-    king.patternId = 'final_critic2';
+    king.patternId = 'grand_impresario2';
     king.intentIndex = 0; // PHASE 2 attack 24 (+STR)
     king.str = 2;
     king.vuln = 2;
-    king.sear = 4;
+    king.dizzy = 4;
     bossCombat.turn = 6;
     bossCombat.firstCardFree = false;
     king.weak = 0;
     bossCombat.energy = 3;
-    bossCombat.heat = 4;
+    bossCombat.juggle = 4;
+    bossCombat.audience = 8;
+    bossCombat.spotlightIndex = 1; // GOLD: Skills +3 Block
+    bossCombat.log = ['Final Bow hits 21 · Juggle ×3', 'Audience +3 — standing!', 'Velvet Ward +16 Block'];
     bossCombat.player.hp = 38;
     bossCombat.player.block = 14;
     bossCombat.player.str = 2;
     bossCombat.powers = { burner: 1, crown: 1 };
     bossCombat.hand = [
-      { id: 'blazing_wok', up: false },
-      { id: 'walkin_door', up: false },
-      { id: 'final_plating', up: true },
-      { id: 'simmer', up: true },
-      { id: 'chili_jab', up: true }
+      { id: 'burning_hoop_finale', up: false },
+      { id: 'iron_cage', up: false },
+      { id: 'final_bow', up: true },
+      { id: 'toss', up: true },
+      { id: 'flaming_pin', up: true }
     ];
     bossCombat.drawPile = run.deck.slice(0, 8);
     bossCombat.discardPile = run.deck.slice(9, 16);
-    bossCombat.exhaustPile = [{ id: 'recipe_book', up: false }, { id: 'boil_over', up: false }];
+    bossCombat.exhaustPile = [{ id: 'showbill', up: false }, { id: 'dropped_ball', up: false }];
     game.combat = bossCombat;
     game.targetIndex = 0;
     game.screen = 'combat';
     AL.enemyPositions(bossCombat);
-    AL.fx.numbers.push({ x: king.x + 152, y: 286, text: '−31', color: '#B02A1E', size: 64, age: 0.1, life: 1.1 });
-    var btween = { entry: { id: 'signature_dish', up: false }, x: 700, y: 378, tx: king.x, ty: 320, age: 0.2, life: 0.45, trail: [] };
+    AL.fx.numbers.push({ x: king.x + 138, y: 276, text: '−31', color: '#B02A1E', size: 70, age: 0.1, life: 1.1 });
+    AL.fx.numbers.push({ x: king.x + 138, y: 326, text: 'PHASE 2!', color: '#A8321F', size: 34, age: 0.1, life: 1.1 });
+    var btween = { entry: { id: 'cannon_finale', up: false }, x: 700, y: 378, tx: king.x, ty: 320, age: 0.2, life: 0.45, trail: [] };
     for (var bi = 0; bi < 10; bi++) btween.trail.push({ x: 588 + bi * 13, y: 462 - bi * 7 });
     AL.fx.tweens.push(btween);
     for (var bp = 0; bp < 30; bp++) {
@@ -205,7 +215,7 @@ function stageShotState(name, seed) {
         x: king.x + Math.cos(ba) * (34 + (bp % 5) * 11),
         y: 300 + Math.sin(ba) * (26 + (bp % 4) * 10),
         vx: 0, vy: 0, life: 1, age: 0.25,
-        color: bp % 3 ? '#E9A13B' : '#D94F30', size: 3 + (bp % 4)
+        color: ['#D94F30', '#E9A13B', '#1F7A72', '#B03A5B'][bp % 4], size: 3 + (bp % 4)
       });
     }
   } else {
